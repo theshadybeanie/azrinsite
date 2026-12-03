@@ -443,7 +443,6 @@ def build_about():
              'Two years freelancing as a VFX artist for Malaysian brands.',
              'Three years as a motion designer & editor at an award-winning global production company.',
              'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
-             'Cast his 2004 self as one of the kids in the Dakar 2027 film. The rest of the kids are AI.',
              'Into sound and music. Mostly found on YouTube, playing piano.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']
