@@ -432,9 +432,9 @@ def ig_html(user):
     return f'<div class="ig-grid">{items}</div>'
 
 def build_fun():
-    s = head('Fun stuff | Azrin Hilmi', 'Music, piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
+    s = head('Fun stuff | Azrin Hilmi', 'Piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
     s += f'''
-<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. And sometimes making music. Here’s where that ends up.</p></section>
+<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. Here’s where that ends up.</p></section>
 <section class="wrap">
 <div class="chan" id="piano">
 <div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
@@ -458,8 +458,8 @@ def build_fun():
 {ig_html('azrinclips')}
 </div>
 <div class="chan chan-side" id="music">
-<div class="rv"><p class="mono mute">03 / Music</p><h3>Azrin Hilmi<br><span class="handle">on repeat</span></h3>
-<p>Producer, songwriter and the guy who also does the sound on his own edits. Releases since 2015, most recently the album <em>Elementary</em> (2025).</p>
+<div class="rv"><p class="mono mute">03 / Old songs</p><h3>From the<br><span class="handle">archives</span></h3>
+<p>Some things I wrote a while back.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="{SPOT}" target="_blank" rel="noopener"><span class="dot"></span>Spotify</a><a class="btn" href="{APPLE}" target="_blank" rel="noopener">Apple Music <span class="arrow">↗</span></a></div></div>
 <div class="rv music-embeds"><iframe loading="lazy" src="https://open.spotify.com/embed/artist/5kXXfUbkkZ1rOuRJvo94XW?theme=0" title="Azrin Hilmi on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <iframe loading="lazy" src="https://embed.music.apple.com/us/album/elementary/1809824569" title="Elementary on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe></div>
