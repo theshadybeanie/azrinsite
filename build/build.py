@@ -180,10 +180,15 @@ IG_POSTS = {
   'azrinclips': ['reel/DgXZUkdoj3w', 'reel/DgVTTvnBu4V', 'reel/DgSuZi2hWah', 'reel/DgP9E1MBlDM', 'reel/Df_HAL-CURP', 'reel/Df9f-FKDJBm'],
 }
 
+# Behance projects to leave off the site (matched by title)
+HIDDEN_ARCHIVE = {"What They Don't See", 'Leaning On The Fourth Wall'}
+
 def behance_archive():
     rows = []
     for i, line in enumerate(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'behance.tsv'), encoding='utf8')):
         h, t, g = line.rstrip('\n').split('\t')
+        if t in HIDDEN_ARCHIVE:
+            continue
         rows.append(dict(img=f'assets/behance/b{i+1:02d}.jpg', title=t, url='https://www.behance.net/gallery/' + g))
     return rows
 
