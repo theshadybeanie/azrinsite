@@ -166,7 +166,7 @@
   }
 
   // logo strip: a few brands light up in their own colour on hover (the rest go white via CSS)
-  const BRAND_HOVER={'Deutsche Telekom':'#E20074','Uber Eats':'#06C167','Petronas':'#00A19C','Twitch':'#9146FF'};
+  const BRAND_HOVER={'Deutsche Telekom':'#E20074','Deutsche Bahn':'#EC0016','Uber Eats':'#06C167','Petronas':'#00A19C','Twitch':'#9146FF','IBM':'#1F70C1'};
   const tintCache={};
   $$('.marquee .logo-item img').forEach(img=>{
     const col=BRAND_HOVER[img.alt]; if(!col) return;
