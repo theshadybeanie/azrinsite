@@ -165,6 +165,21 @@
     sc.addEventListener('mouseenter',()=>hovering=true); sc.addEventListener('mouseleave',()=>{hovering=false});
   }
 
+  // logo strip: a few brands light up in their own colour on hover (the rest go white via CSS)
+  const BRAND_HOVER={'Deutsche Telekom':'#E20074','Uber Eats':'#06C167','Petronas':'#00A19C','Twitch':'#9146FF'};
+  const tintCache={};
+  $$('.marquee .logo-item img').forEach(img=>{
+    const col=BRAND_HOVER[img.alt]; if(!col) return;
+    const item=img.closest('.logo-item'), orig=img.getAttribute('src');
+    const getTint=()=>tintCache[orig]||(tintCache[orig]=fetch(orig).then(r=>r.text()).then(t=>{
+      t=t.replace(/\sfill="[^"]*"/g,'').replace(/fill:[^;"]+;?/g,'').replace(/<svg\b/,'<svg fill="'+col+'"');
+      return URL.createObjectURL(new Blob([t],{type:'image/svg+xml'}));
+    }).catch(()=>null));
+    getTint();
+    item.addEventListener('mouseenter',()=>getTint().then(u=>{ if(!u||!item.matches(':hover')) return; img.src=u; img.style.filter='none'; img.style.opacity='1'; }));
+    item.addEventListener('mouseleave',()=>{ img.src=orig; img.style.filter=''; img.style.opacity=''; });
+  });
+
   // year
   // footer year: always the current year
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
