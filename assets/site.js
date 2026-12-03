@@ -135,6 +135,37 @@
     cnts.forEach(el=>cio.observe(el));
   }
 
+  // logo strip: drifts on its own, and can be dragged with a mouse or swiped on touch
+  const mq=$('.clients .marquee');
+  if(mq){
+    const sc=document.createElement('div'); sc.className='mq-scroll';
+    mq.parentNode.insertBefore(sc,mq); sc.appendChild(mq);
+    const lbl=$('.clients .lbl'); if(lbl){const h=document.createElement('span');h.className='hint';h.setAttribute('aria-hidden','true');lbl.appendChild(h)}
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let half=0, pos=1, last=performance.now(), hold=0, hovering=false, drag=null, lastSet=-99;
+    const measure=()=>{half=mq.scrollWidth/2};
+    const wrap=()=>{ if(half>0){ if(pos>=half) pos-=half; else if(pos<1) pos+=half; } };
+    const apply=()=>{ sc.scrollLeft=pos; lastSet=sc.scrollLeft; };
+    const pause=ms=>{hold=performance.now()+ms};
+    measure(); window.addEventListener('resize',measure);
+    window.addEventListener('load',()=>{measure();apply()});
+    const tick=now=>{
+      const dt=Math.min(64,now-last); last=now;
+      if(!reduce && !drag && !hovering && now>hold && half>0){ pos+=dt*(half/45000); wrap(); apply(); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    // touch swipes and trackpad scrolls: follow the native scroll position and keep looping
+    sc.addEventListener('scroll',()=>{ if(drag || Math.abs(sc.scrollLeft-lastSet)<=1) return; pos=sc.scrollLeft; const before=pos; wrap(); if(pos!==before) apply(); else lastSet=sc.scrollLeft; pause(1500); },{passive:true});
+    // mouse drag with a little momentum
+    sc.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; drag={x:e.clientX,p:pos,v:0,t:performance.now()}; sc.classList.add('dragging'); sc.setPointerCapture(e.pointerId); });
+    sc.addEventListener('pointermove',e=>{ if(!drag) return; const now=performance.now(), np=drag.p-(e.clientX-drag.x); drag.v=(np-pos)/Math.max(1,now-drag.t); drag.t=now; pos=np; wrap(); if(pos!==np){drag.p+=pos-np} apply(); });
+    const end=()=>{ if(!drag) return; let v=drag.v*10; drag=null; sc.classList.remove('dragging'); pause(1500);
+      const glide=()=>{ if(Math.abs(v)<.3) return; pos+=v; v*=.92; wrap(); apply(); requestAnimationFrame(glide); }; glide(); };
+    sc.addEventListener('pointerup',end); sc.addEventListener('pointercancel',end);
+    sc.addEventListener('mouseenter',()=>hovering=true); sc.addEventListener('mouseleave',()=>{hovering=false});
+  }
+
   // year
   // footer year: always the current year
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
