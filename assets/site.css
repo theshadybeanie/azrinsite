@@ -343,3 +343,6 @@ body.menu-open .hdr{top:0}
 .mq-scroll.dragging{cursor:grabbing}
 .mq-scroll.dragging *{user-select:none}
 .mq-scroll img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+/* hover: single-colour logos light up white instead of falling back to black */
+.marquee .logo-item.mono:hover img{filter:brightness(0) invert(1);opacity:1}
+.marquee .logo-item.inv:hover img{filter:grayscale(1) invert(1) brightness(1.9);opacity:1}
