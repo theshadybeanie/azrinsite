@@ -346,3 +346,6 @@ body.menu-open .hdr{top:0}
 /* hover: single-colour logos light up white instead of falling back to black */
 .marquee .logo-item.mono:hover img{filter:brightness(0) invert(1);opacity:1}
 .marquee .logo-item.inv:hover img{filter:grayscale(1) invert(1) brightness(1.9);opacity:1}
+/* footer easter egg */
+.ftr a.egg{color:var(--acc);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .3s}
+.ftr a.egg:hover{color:var(--acc);text-decoration-color:currentColor}

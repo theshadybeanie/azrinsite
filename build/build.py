@@ -270,7 +270,7 @@ def foot(root):
     return f'''</main>
 <footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi</span>
 <nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
-<span>Still not an engineer.</span></footer>
+<a class="egg" href="https://www.youtube.com/watch?v=okdI6zZf7SY" target="_blank" rel="noopener">Still not an engineer.</a></footer>
 <div class="lb" role="dialog" aria-label="Image viewer"></div>
 <script src="{root}assets/site.js?v={ASSET_V}" defer></script>
 </body></html>'''
