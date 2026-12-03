@@ -11,7 +11,7 @@ YT1 = 'https://www.youtube.com/@azrin'
 YT2 = 'https://www.youtube.com/@theshadybeanie'
 ART = 'https://www.artstation.com/azrinhilmi'
 REEL = 'ihfukjl8ANg'
-EMAIL = os.environ.get('AZ_EMAIL', '')
+EMAIL = os.environ.get('AZ_EMAIL', 'theshadybeanie@gmail.com')
 BEHOLD = {'theshadybeanie': os.environ.get('BEHOLD_1', ''), 'azrinclips': os.environ.get('BEHOLD_2', '')}
 
 M = 'assets/media/'
@@ -28,6 +28,17 @@ def embed(ccv):  # self-hosted copy of the Behance (Adobe CCV) film
     return {'type': 'film', 'src': f'assets/video/{ccv}.mp4', 'poster': f'assets/video/{ccv}.jpg'}
 
 PROJECTS = [
+  dict(slug='dakar-2027', title='Dakar 2027', sub='Challenge the Impossible — a fully AI cinematic concept film',
+       client='Dakar Rally (opening-ceremony pitch)', year='2026', role='AI film · Direction · Edit', cat='personal', tag='AI Film / Seedance',
+       cover=W + 'dakar_40.jpg', hover=M + 'dakar_loop.mp4',
+       lede='What if the Dakar opening began the way every great driver started — imagining a machine doing something it shouldn’t be able to do?',
+       body=['A 72-second cinematic concept film for a Dakar 2027 opening-ceremony proposal, built around the platform “Challenge the Impossible”: imagine it, build it, push it, unleash it.',
+             'Kids in a Saudi classroom build an impossible dune out of books, cardboard and sand. Their toy Dakar buggy launches off the ramp and, through a match cut, becomes the real machine — joined by bike, car and truck tearing across the desert into a live feat in front of the crowd.',
+             'Every shot was generated with Seedance and then directed, sequenced and cut by me — from first prompt to final edit.'],
+       gallery=[{'type': 'film', 'src': 'assets/video/dakar-film.mp4', 'poster': 'assets/video/dakar-film.jpg'},
+                img(W + 'dakar_8.jpg', True), img(W + 'dakar_12.jpg', True), img(W + 'dakar_24.jpg'),
+                img(W + 'dakar_28.jpg', True), img(W + 'dakar_36.jpg', True), vid('dakar_loop'),
+                img(W + 'dakar_48.jpg', True), img(W + 'dakar_52.jpg', True), img(W + 'dakar_56.jpg'), img(W + 'dakar_64.jpg')]),
   dict(slug='far-cry-6-twitch', title='Far Cry 6 × Twitch', sub='The Lion’s Den — interactive escape room',
        client='Ubisoft × Twitch', year='2023', role='3D · Motion · UI animation', cat='client', tag='3D / Interactive',
        cover=W + 'fc_cover.jpg', hover=M + 'fc_g1.mp4',
@@ -87,11 +98,6 @@ PROJECTS = [
        cover=D.format(23), lede='An AR portal that drops fans into Gotham City — where the lucky ones might just meet Batman in the scene.',
        body=['Flip to the front camera and a series of Batman face filters put fans directly into the new film, ready to share across Instagram, Snapchat and TikTok.'],
        gallery=[deck(23), deck(24)]),
-  dict(slug='ziina', title='Ziina', sub='Brand campaign — data, through the lens of Middle Eastern art',
-       client='Ziina', year='2024', role='3D · Motion', cat='pitch', tag='3D / Brand',
-       cover=D.format(8), lede='Turning business analytics into mesmerising data visualisation inspired by Middle Eastern art — so entrepreneurs feel in control of their growth.',
-       body=['Sculptural, tactile 3D forms stand in for revenue, payments and growth, giving a fintech dashboard the feel of an art object.'],
-       gallery=[deck(8), deck(9)]),
   dict(slug='john-wick-caravaggio', title='John Wick: Chapter 4', sub='“Caravaggio” NFT ticket activation',
        client='Lionsgate', year='2023', role='3D · Motion', cat='pitch', tag='Web3 / 3D',
        cover=D.format(19), lede='Pre-purchase a film ticket, receive an NFT ticket — and unlock a microsite to generate your own bespoke assassin avatar.',
@@ -141,9 +147,13 @@ PROJECTS = [
 ]
 PITCH_NOTE = 'Creative-approach visuals produced at UNIT9 / partner studios. The ideas belong to the wider creative team — my part was bringing them to life visually.'
 
-FEATURED = ['far-cry-6-twitch', 'lego-star-wars-ar', 'nike-member-days', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman', 'ziina']
-CLIENTS = ['Ubisoft', 'Twitch', 'LEGO', 'Nike', 'Universal Pictures', 'IBM', 'Lionsgate', 'Warner Bros.', 'PepsiCo', 'Mountain Dew',
-           '7UP', 'Tiger Beer', 'United Airlines', 'Apple', 'Beats', 'Vans', 'Uber Eats', 'Ziina', 'NBA']
+FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman']
+# (file, alt, treatment) — 'mono' = white silhouette, 'gray' = greyscale keeps inner detail; colour on hover
+CLIENTS = [('deutschetelekom', 'Deutsche Telekom', 'mono'), ('deutschebahn', 'Deutsche Bahn', 'mono'), ('lego', 'LEGO', 'gray'),
+           ('nike', 'Nike', 'mono'), ('ubisoft', 'Ubisoft', 'mono'), ('twitch', 'Twitch', 'mono'), ('universal', 'Universal Pictures', 'mono'),
+           ('ibm', 'IBM', 'mono'), ('warnerbros', 'Warner Bros.', 'inv'), ('pepsi', 'Pepsi', 'gray'), ('mountaindew', 'Mountain Dew', 'gray'),
+           ('unitedairlines', 'United Airlines', 'mono'), ('apple', 'Apple', 'mono'), ('beats', 'Beats', 'mono'), ('vans', 'Vans', 'gray'),
+           ('ubereats', 'Uber Eats', 'mono'), ('nba', 'NBA', 'mono')]
 
 YT_PIANO = [('GxfMmX8Ly34', 'I know that I’m so far away.'), ('Vlsdi9NtZTo', 'The Most Emotional Spider-Man Piano Tribute'),
             ('4M2JkXNmKNM', 'the Brand New Day theme is actually genius'), ('oxc3XNJLywk', 'laufey – from the start'),
@@ -225,7 +235,7 @@ def build_index():
     by = {p['slug']: p for p in PROJECTS}
     layout = ['w8', 'w4 tall', 'w4 tall', 'w8', 'w6', 'w6', 'w6', 'w6']
     cards = ''.join(card(by[s], i + 1, '', layout[i]) for i, s in enumerate(FEATURED))
-    marquee = ''.join(f'<span>{E(c)}</span>' for c in CLIENTS) * 2
+    marquee = ''.join(f'<span class="logo-item {t}"><img src="assets/logos/{f}.svg" alt="{E(a)}" loading="lazy"></span>' for f, a, t in CLIENTS) * 2
     services = [('Motion Design', 'Campaign films, social cut-downs, UI and product animation — from storyboard to final render.'),
                 ('3D & Environments', 'Hero props, product shots and full environments built in Blender and Unreal Engine.'),
                 ('VFX & Compositing', 'FOOH, anamorphic billboards, CG integration and clean-up that holds up on a phone screen and a billboard.'),
@@ -238,7 +248,7 @@ def build_index():
     tl = [('2019', 'Graduated — B.Eng. Petroleum Engineering', 'Didn’t become an engineer'),
           ('2019 — 2021', 'Freelance VFX artist', 'Malaysian brands & clients'),
           ('2021 — 2024', 'Motion designer / video editor', 'UNIT9 — global production company'),
-          ('Now', 'Motion, 3D & VFX — freelance & full-time', 'Kuala Lumpur → anywhere')]
+          ('Now', 'Motion designer', 'Customlytics — app marketing agency, Berlin')]
     tlh = ''.join(f'<li><span class="mono acc">{a}</span><h4>{b}</h4><span class="mono mute">{c}</span></li>' for a, b, c in tl)
     s = head('Azrin Hilmi — Motion Designer, 3D & VFX Artist', 'Portfolio of Azrin Hilmi, a motion designer and 3D/VFX artist in Kuala Lumpur creating campaign visuals for LEGO, Nike, Ubisoft, Twitch, Universal and more.', '', 'Home', loader=True)
     s += f'''
@@ -252,7 +262,7 @@ def build_index():
 </section>
 
 <section class="clients" aria-label="Brands">
-<p class="lbl mono mute">Worked on campaigns for</p>
+<p class="lbl mono mute">Brands I’ve made things move for</p>
 <div class="marquee">{marquee}</div>
 </section>
 
@@ -261,7 +271,7 @@ def build_index():
 <p class="big rv">A petroleum engineer who never became one. <em>Instead I spent the last seven years turning big ideas into motion, 3D and VFX that people stop scrolling for.</em></p></div>
 <div class="stats">
 <div class="stat rv"><div class="n">7<sup>+</sup></div><div class="l mono mute">Years in motion &amp; VFX</div></div>
-<div class="stat rv"><div class="n">19<sup>+</sup></div><div class="l mono mute">Global brands</div></div>
+<div class="stat rv"><div class="n">20<sup>+</sup></div><div class="l mono mute">Global brands</div></div>
 <div class="stat rv"><div class="n">60<sup>+</sup></div><div class="l mono mute">Personal projects</div></div>
 <div class="stat rv"><div class="n">4.3<sup>K</sup></div><div class="l mono mute">YouTube subscribers</div></div>
 </div></section>
@@ -353,6 +363,7 @@ def build_about():
              'Met the cast of The Avengers after winning a random contest.',
              'Two years freelancing as a VFX artist for Malaysian brands.',
              'Three years as a motion designer & editor at an award-winning global production company.',
+             'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
              'Makes music occasionally — about five listeners, on a good day.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']
@@ -366,6 +377,7 @@ def build_about():
 <p class="lead rv">Hi, I’m Azrin — a motion designer and 3D/VFX artist from Kuala Lumpur who studied to drill for oil and ended up <em>making pixels move</em> instead.</p>
 <p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that got me in a room with the cast of The Avengers didn’t hurt — it was a reminder that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
 <p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more — AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
+<p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking — my Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
 <p class="rv">Off the clock you’ll find me at the piano, in Los Santos, or travelling with a controller clipped to my phone — Paris included.</p>
 <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><a class="btn solid" href="#contact"><span class="dot"></span>Work with me</a><a class="btn" href="index.html#reel">Watch the reel</a></div>
