@@ -499,7 +499,7 @@ def build_fun():
 <section class="wrap">
 <div class="chan" id="piano">
 <div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
-<p>Cinematic piano. Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m. Constantly creating. Trust the process.</p>
+<p>Cinematic piano. Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m.</p>
 <div class="stats2 mono mute"><div><b>4.35K</b>Subscribers</div></div>
 <a class="btn solid" href="{YT1}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUgX8-X3Hy9neQsCcz_3EDEQ&rel=0" title="Latest piano uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -507,7 +507,7 @@ def build_fun():
 </div>
 <div class="chan" id="gaming">
 <div class="rv"><p class="mono mute">02 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
-<p>GTA chaos, Resident Evil first-timers and short clips of things going wrong. “That was no accident. It was by design.”</p>
+<p>GTA chaos, Resident Evil first-timers and short clips of things going wrong.</p>
 <a class="btn solid" href="{YT2}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUAc9lAX4KEHYfmTqNOiOThw&rel=0" title="Latest gaming uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <div class="vids rv">{vids_html(YT_GAME)}</div>
