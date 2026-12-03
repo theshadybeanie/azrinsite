@@ -343,7 +343,3 @@ body.menu-open .hdr{top:0}
 .mq-scroll.dragging{cursor:grabbing}
 .mq-scroll.dragging *{user-select:none}
 .mq-scroll img{-webkit-user-drag:none;user-select:none;pointer-events:none}
-.clients .lbl .hint{color:var(--dim);margin-left:10px}
-@media (hover:none){.clients .lbl .hint::after{content:"Swipe"}}
-@media (hover:hover){.clients .lbl .hint::after{content:"Drag"}}
-.clients .lbl .hint::before{content:"↔ ";} .clients .lbl .hint{white-space:nowrap}

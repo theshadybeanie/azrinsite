@@ -140,7 +140,6 @@
   if(mq){
     const sc=document.createElement('div'); sc.className='mq-scroll';
     mq.parentNode.insertBefore(sc,mq); sc.appendChild(mq);
-    const lbl=$('.clients .lbl'); if(lbl){const h=document.createElement('span');h.className='hint';h.setAttribute('aria-hidden','true');lbl.appendChild(h)}
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let half=0, pos=1, last=performance.now(), hold=0, hovering=false, drag=null, lastSet=-99;
     const measure=()=>{half=mq.scrollWidth/2};
