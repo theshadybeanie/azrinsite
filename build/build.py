@@ -465,7 +465,7 @@ def build_about():
 <p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
 <p class="rv">I’m also a big sound and music nerd. Sound design is half of what makes motion feel right to me, and when I’m not working I’m usually at the piano. Most of that ends up on my <a class="acc" href="{YT1}" target="_blank" rel="noopener">YouTube</a>.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
-<p class="rv">Off the clock you’ll find me at the piano, in Vice City, or travelling with a controller clipped to my phone. Paris included.</p>
+<p class="rv">Off the clock you’ll find me at the piano, in Vice City, or travelling with a controller clipped to my phone. Bucket list item ticked: I played Clair Obscur: Expedition 33, 2025’s Game of the Year, right in front of the Eiffel Tower.</p>
 <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><a class="btn solid" href="#contact"><span class="dot"></span>Work with me</a><a class="btn" href="index.html#reel">Watch the reel</a></div>
 <ul class="facts rv">{fl}</ul>
 </div></div></section>
