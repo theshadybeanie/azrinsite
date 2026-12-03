@@ -108,10 +108,10 @@ PROJECTS = [
        gallery=[hl('xf_neon', '0:32 to 0:37', 'Neon trace on the T-shape LED lights', vert=True, half=True),
                 hl('xf_trail', '2:51 to 2:54', 'Trail effect on the road', vert=True, half=True),
                 film('xforce-film', vert=True)]),
-  dict(slug='samsung-galaxy-race-day', title='Samsung Galaxy', sub='Race Day Crew at Sepang',
+  dict(slug='samsung-galaxy-race-day', title='Samsung Galaxy S26 Ultra × F1', sub='Race Day Crew at Sepang',
        client='Samsung', year='2026', role='VFX · Seamless transitions', cat='client', tag='VFX / Social',
        cover=W + 'samsung_cover.jpg', hover=M + 'sam_trans1.mp4',
-       lede='A vertical race-day film around Sepang International Circuit, where a crew uses their Galaxy phones to find each other in the crowd.',
+       lede='A vertical race-day film at the F1 at Sepang International Circuit, where a crew uses their Galaxy S26 Ultra phones to find each other in the crowd.',
        body=['I built the seamless transitions that carry the story from one scene to the next without a visible cut, so the film plays like one continuous ride.'],
        gallery=[hl('sam_trans1', '0:10 to 0:13', 'Seamless transition', vert=True, half=True),
                 hl('sam_trans2', '0:46 to 0:50', 'Seamless transition', vert=True, half=True),
@@ -308,7 +308,7 @@ def build_index():
                 ('Music & Sound Design', 'Original music, sound design and mixes that are built for the cut: every whoosh, hit and riser lands on the frame it should.'),
                 ('Editing', 'Showreels, case-study films and edits with rhythm, cut by someone who also makes music.')]
     svc = ''.join(f'<li><span class="idx">{i+1:02d}</span><div><h4>{a}</h4><p>{b}</p></div></li>' for i, (a, b) in enumerate(services))
-    tools = ['After Effects', 'Premiere Pro', 'Photoshop', 'Blender', 'Unreal Engine', 'DaVinci Resolve', 'Music production', 'Sound design', 'Mixing']
+    tools = ['After Effects', 'Premiere Pro', 'Photoshop', 'Blender', 'Unreal Engine', 'DaVinci Resolve', 'Adobe Audition', 'FL Studio']
     plats = ['Social', 'AR / Web', 'Experiential', 'Broadcast & OOH', 'Gaming & Streaming', 'Pitch', 'Music releases']
     tl = [('2019', 'Graduated, B.Eng. Petroleum Engineering', 'Didn’t become an engineer'),
           ('2019 to 2021', 'Freelance VFX artist', 'Malaysian brands & clients'),
