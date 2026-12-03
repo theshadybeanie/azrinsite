@@ -286,3 +286,7 @@ body.menu-open .hdr{top:0}
 /* solid header once scrolled */
 .hdr{transition:top .45s var(--ease),background-color .3s,padding .3s}
 .hdr.solid{background:rgba(20,20,20,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);mix-blend-mode:normal;border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:14px}
+/* clean decode */
+[data-scramble] .ch{display:inline-block;text-align:center;white-space:pre;transition:opacity .25s,filter .25s}
+[data-scramble] .ch.wait{opacity:0}
+[data-scramble] .ch.flip{opacity:.45;filter:blur(.6px)}

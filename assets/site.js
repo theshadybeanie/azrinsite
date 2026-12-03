@@ -3,10 +3,10 @@
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
   // loader (once per session)
-  const ld=$('.loader');
+  const ld=$('.loader'); let loaderShown=false;
   if(ld){
     let seen=false; try{seen=sessionStorage.getItem('az-loaded')}catch(e){}
-    if(seen){ld.remove()} else {
+    if(seen){ld.remove()} else { loaderShown=true;
       const c=$('.count',ld), bar=$('.bar i',ld); let n=0;
       const t=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));c.textContent=String(n).padStart(3,'0');bar.style.width=n+'%';
         if(n>=100){clearInterval(t);setTimeout(()=>{ld.classList.add('done');try{sessionStorage.setItem('az-loaded',1)}catch(e){}setTimeout(()=>ld.remove(),1200)},250)}},55);
@@ -36,14 +36,27 @@
     hdr.addEventListener('focusin',()=>hdr.classList.remove('hide'));
   }
 
-  // text scramble
-  const chars='!<>-_\\/[]{}=+*^?#AZRIN';
-  $$('[data-scramble]').forEach(el=>{
-    const final=el.textContent; let frame=0; const len=final.length;
-    const q=[...final].map((ch,i)=>({ch,start:Math.floor(Math.random()*20),end:Math.floor(Math.random()*20)+20+i}));
-    const tick=()=>{let out='',done=0;q.forEach(o=>{if(frame>=o.end){done++;out+=o.ch}else if(frame>=o.start&&o.ch!==' '){out+=chars[Math.floor(Math.random()*chars.length)]}else out+=o.ch});
-      el.textContent=out; if(done<len){frame++;requestAnimationFrame(tick)}};
-    setTimeout(tick, ld?1500:200);
+  // text decode: clean left-to-right reveal, fixed letter widths, letters only
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-scramble]').forEach((el,k)=>{
+    if(reduce) return;
+    const final=el.textContent, pool='abcdefghijklmnopqrstuvwxyz';
+    el.textContent='';
+    const spans=[...final].map(ch=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch;el.appendChild(sp);return sp});
+    spans.forEach(sp=>{if(sp.textContent.trim()){sp.style.width=sp.getBoundingClientRect().width+'px'}});
+    const letters=spans.filter(sp=>sp.textContent.trim());
+    letters.forEach(sp=>{sp.dataset.f=sp.textContent;sp.classList.add('wait')});
+    const delay=(loaderShown?1450:200)+k*260, stagger=38, flips=4, tick=45;
+    letters.forEach((sp,i)=>{
+      setTimeout(()=>{
+        sp.classList.remove('wait');if(!/[a-z]/i.test(sp.dataset.f)) return;sp.classList.add('flip');let n=0;
+        const up=sp.dataset.f===sp.dataset.f.toUpperCase();
+        const iv=setInterval(()=>{
+          if(n++>=flips){clearInterval(iv);sp.textContent=sp.dataset.f;sp.classList.remove('flip');return}
+          const c=pool[Math.floor(Math.random()*pool.length)];sp.textContent=up?c.toUpperCase():c;
+        },tick);
+      },delay+i*stagger);
+    });
   });
 
   // reveal
