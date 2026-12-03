@@ -245,7 +245,7 @@ def head(title, desc, root, active, loader=False, og=None):
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#141414">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://azrin.me/assets/img/og.jpg"><meta property="og:url" content="https://azrin.me/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://azrin.me/assets/img/og.jpg"><meta property="og:url" content="https://azrin.me/%%CANON%%"><link rel="canonical" href="https://azrin.me/%%CANON%%"><meta property="og:type" content="website"><meta property="og:site_name" content="Azrin Hilmi"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/img/favicon-64.png" type="image/png" sizes="64x64"><link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -268,7 +268,7 @@ def contact_block():
 
 def foot(root):
     return f'''</main>
-<footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi, Kuala Lumpur</span>
+<footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi</span>
 <nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
 <span>Still not an engineer.</span></footer>
 <div class="lb" role="dialog" aria-label="Image viewer"></div>
@@ -283,6 +283,13 @@ def card(p, i, root, cls='', with_cat=False):
 <div class="meta"><h3><span class="no">{i:02d}</span>{E(p["title"])}</h3><span class="tag mono mute">{E(p["tag"])}</span></div></a>'''
 
 def write(path, s):
+    if path.endswith('.html'):
+        canon = '' if path == 'index.html' else path
+        s = s.replace('%%CANON%%', canon)
+        if path == '404.html':
+            s = s.replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
+        if path in ('index.html', 'about.html'):
+            s = s.replace('</head>', person_jsonld() + '\n</head>', 1)
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf8').write(s)
 
@@ -512,7 +519,7 @@ def build_fun():
 {ig_html('azrinclips')}
 </div>
 <div class="chan chan-side" id="music">
-<div class="rv"><p class="mono mute">03 / Old songs</p><h3>From the<br><span class="handle">archives</span></h3>
+<div class="rv"><p class="mono mute">03 / Stuff I wrote</p><h3>From the<br><span class="handle">archives</span></h3>
 <p>Some things I wrote a while back.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="{SPOT}" target="_blank" rel="noopener"><span class="dot"></span>Spotify</a><a class="btn" href="{APPLE}" target="_blank" rel="noopener">Apple Music <span class="arrow">↗</span></a></div></div>
 <div class="rv music-embeds"><iframe loading="lazy" src="https://open.spotify.com/embed/artist/5kXXfUbkkZ1rOuRJvo94XW?theme=0" title="Azrin Hilmi on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
@@ -524,6 +531,30 @@ def build_fun():
     s += contact_block() + foot('')
     write('fun.html', s)
 
+def person_jsonld():
+    data = [{
+        '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://azrin.me/#azrin',
+        'name': 'Azrin Hilmi', 'url': 'https://azrin.me/', 'image': 'https://azrin.me/assets/img/azrin-paris.jpg',
+        'jobTitle': 'Motion Designer, 3D and VFX Artist',
+        'worksFor': {'@type': 'Organization', 'name': 'Customlytics', 'url': 'https://customlytics.com/'},
+        'homeLocation': {'@type': 'Place', 'name': 'Kuala Lumpur, Malaysia'},
+        'email': 'mailto:' + EMAIL,
+        'knowsAbout': ['Motion design', '3D', 'VFX', 'AR', 'AI filmmaking', 'Sound design', 'Video editing'],
+        'sameAs': [BEH, ART, IG1, IG2, YT1, YT2, SPOT, APPLE]},
+        {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Azrin Hilmi', 'url': 'https://azrin.me/',
+         'author': {'@id': 'https://azrin.me/#azrin'}}]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+def build_seo():
+    import glob, datetime
+    today = datetime.date.today().isoformat()
+    pages = sorted(os.path.relpath(f, OUT) for f in glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'work', '*.html')))
+    pages = [p for p in pages if p != '404.html']
+    pri = {'index.html': '1.0', 'work.html': '0.9', 'about.html': '0.9', 'fun.html': '0.6'}
+    urls = ''.join(f'<url><loc>https://azrin.me/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod><priority>{pri.get(p, "0.7")}</priority></url>' for p in pages)
+    write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://azrin.me/sitemap.xml\n')
+
 def build_misc():
     write('CNAME', 'azrin.me\n')
     write('.nojekyll', '')
@@ -532,5 +563,5 @@ def build_misc():
     write('README.md', '# azrin.me\n\nPortfolio of Azrin Hilmi. Static site served by GitHub Pages.\n\nAdding a project: add it to PROJECTS in build/build.py. HOME_CAP (6) limits the home page, WORK_CAP (12) limits big cards on the Work page and the rest become a compact list, ARCHIVE_PREVIEW (10) limits the Behance archive before Show all.\n\nRebuild pages: `python3 build/build.py` (set `AZ_EMAIL`, `BEHOLD_1`, `BEHOLD_2` env vars to add an email and live Instagram feeds).\n')
 
 if __name__ == '__main__':
-    build_index(); build_work(); build_projects(); build_about(); build_fun(); build_misc()
+    build_index(); build_work(); build_projects(); build_about(); build_fun(); build_misc(); build_seo()
     print('built', len(PROJECTS), 'projects')
