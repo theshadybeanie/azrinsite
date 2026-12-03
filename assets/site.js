@@ -136,5 +136,6 @@
   }
 
   // year
-  $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
+  // footer year: never show a year older than the one written in the page
+  $$('[data-year]').forEach(e=>{const y=new Date().getFullYear(), w=parseInt(e.textContent,10)||0; e.textContent=Math.max(y,w)});
 })();

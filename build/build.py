@@ -268,7 +268,7 @@ def contact_block():
 
 def foot(root):
     return f'''</main>
-<footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi</span>
+<footer class="ftr mono mute"><span>© <span data-year>2027</span> Azrin Hilmi</span>
 <nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
 <span>Still not an engineer.</span></footer>
 <div class="lb" role="dialog" aria-label="Image viewer"></div>
