@@ -272,3 +272,7 @@ a:hover .arrow{transform:translate(3px,-3px)}
 .marquee .logo-item.gray img{filter:grayscale(1) brightness(1.5);opacity:.6}
 .marquee .logo-item:hover img{filter:none;opacity:1}
 .marquee .logo-item.inv img{filter:grayscale(1) invert(1) brightness(1.3);opacity:.6}
+/* hide header on scroll down, reveal on scroll up */
+.hdr{transition:transform .45s var(--ease)}
+.hdr.hide{transform:translateY(-110%)}
+body.menu-open .hdr{transform:none}

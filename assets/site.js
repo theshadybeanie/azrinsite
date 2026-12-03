@@ -18,6 +18,23 @@
   if(mb) mb.addEventListener('click',()=>{document.body.classList.toggle('menu-open');mb.textContent=document.body.classList.contains('menu-open')?'Close':'Menu'});
   $$('.nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');if(mb)mb.textContent='Menu'}));
 
+
+  // header: hide on scroll down, show on scroll up
+  const hdr=$('.hdr');
+  if(hdr){
+    let lastY=window.scrollY, ticking=false;
+    const onScroll=()=>{
+      const y=window.scrollY, dy=y-lastY;
+      if(document.body.classList.contains('menu-open')||y<80) hdr.classList.remove('hide');
+      else if(dy>6) hdr.classList.add('hide');
+      else if(dy<-6) hdr.classList.remove('hide');
+      if(Math.abs(dy)>6) lastY=y;
+      ticking=false;
+    };
+    window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+    hdr.addEventListener('focusin',()=>hdr.classList.remove('hide'));
+  }
+
   // text scramble
   const chars='!<>-_\\/[]{}—=+*^?#AZRIN';
   $$('[data-scramble]').forEach(el=>{
