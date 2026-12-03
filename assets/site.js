@@ -42,7 +42,14 @@
     if(reduce) return;
     const final=el.textContent, pool='abcdefghijklmnopqrstuvwxyz';
     el.textContent='';
-    const spans=[...final].map(ch=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch;el.appendChild(sp);return sp});
+    // keep each word together so lines only ever break between words
+    const spans=[];
+    final.split(/(\s+)/).forEach(part=>{
+      if(!part) return;
+      if(/^\s+$/.test(part)){el.appendChild(document.createTextNode(part));return}
+      const w=document.createElement('span');w.className='wd';el.appendChild(w);
+      [...part].forEach(ch=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch;w.appendChild(sp);spans.push(sp)});
+    });
     spans.forEach(sp=>{if(sp.textContent.trim()){sp.style.width=sp.getBoundingClientRect().width+'px'}});
     const letters=spans.filter(sp=>sp.textContent.trim());
     letters.forEach(sp=>{sp.dataset.f=sp.textContent;sp.classList.add('wait')});
@@ -103,6 +110,13 @@
         return `<a class="tile" href="${p.permalink}" target="_blank" rel="noopener"><img loading="lazy" src="${src}" alt=""></a>`}).join('');
     }catch(e){/* keep static embeds */}
   });
+
+  // archive: show a preview, expand on demand
+  $$('.archive-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+    const a=$('.archive'); const open=a.classList.toggle('collapsed')===false;
+    btn.textContent=open?btn.dataset.less:btn.dataset.more;
+    if(open) a.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));
+  }));
 
   // year
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());

@@ -144,7 +144,15 @@ PROJECTS = [
 ]
 PITCH_NOTE = 'Creative-approach visuals produced at UNIT9 / partner studios. The ideas belong to the wider creative team. My part was bringing them to life visually.'
 
-FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman']
+# Caps keep the site from getting overwhelming as projects are added:
+# home shows FEATURED (max HOME_CAP), the Work page shows WORK_CAP big cards, the rest become a compact list.
+HOME_CAP = 6
+WORK_CAP = 12
+ARCHIVE_PREVIEW = 10
+FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx']
+# Work page order: the first WORK_CAP get big cards. Projects not listed here follow in PROJECTS order.
+WORK_ORDER = ['dakar-2027', 'far-cry-6-twitch', 'lego-star-wars-ar', 'nike-member-days', 'despicable-me-4', 'ibm-watsonx',
+              'hrb-x-nba', 'the-batman', 'personal-3d-motion', 'john-wick-caravaggio', 'pepsi-eafc', 'mountain-dew-penalty-shooter']
 # (file, alt, treatment): 'mono' = white silhouette, 'gray' = greyscale keeps inner detail; colour on hover
 CLIENTS = [('deutschetelekom', 'Deutsche Telekom', 'mono'), ('deutschebahn', 'Deutsche Bahn', 'mono'), ('lego', 'LEGO', 'gray'),
            ('nike', 'Nike', 'mono'), ('ubisoft', 'Ubisoft', 'mono'), ('twitch', 'Twitch', 'mono'), ('universal', 'Universal Pictures', 'mono'),
@@ -229,8 +237,9 @@ def write(path, s):
 # ---------- index ----------
 def build_index():
     by = {p['slug']: p for p in PROJECTS}
-    layout = ['w8', 'w4 tall', 'w4 tall', 'w8', 'w6', 'w6', 'w6', 'w6']
-    cards = ''.join(card(by[s], i + 1, '', layout[i]) for i, s in enumerate(FEATURED))
+    layout = ['w8', 'w4 tall', 'w4 tall', 'w8', 'w6', 'w6']
+    feat = FEATURED[:HOME_CAP]
+    cards = ''.join(card(by[s], i + 1, '', layout[i % len(layout)]) for i, s in enumerate(feat))
     marquee = ''.join(f'<span class="logo-item {t}"><img src="assets/logos/{f}.svg" alt="{E(a)}" loading="lazy"></span>' for f, a, t in CLIENTS) * 2
     services = [('Motion Design', 'Campaign films, social cut-downs, UI and product animation, from storyboard to final render.'),
                 ('3D & Environments', 'Hero props, product shots and full environments built in Blender and Unreal Engine.'),
@@ -251,7 +260,7 @@ def build_index():
     s += f'''
 <section class="hero">
 <video class="loop" muted loop playsinline autoplay preload="auto" poster="assets/media/hero.jpg" src="assets/media/hero.mp4"></video>
-<div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Music &amp; Sound Design</span><span class="mute">/</span><span>Kuala Lumpur, MY</span></div>
+<div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Kuala Lumpur, MY</span></div>
 <h1>I make <span class="scr" data-scramble>brands, games</span> and campaigns <span class="scr" data-scramble>move.</span></h1>
 <div class="hero-foot"><p>Motion, 3D, VFX and sound for global brands. From AR filters and fake out-of-home films to interactive game worlds streamed live on Twitch.</p>
 <a class="btn solid" href="#reel"><span class="dot"></span>Watch showreel</a></div>
@@ -274,7 +283,7 @@ def build_index():
 </div></section>
 
 <section class="sec" id="work" style="padding-top:0">
-<div class="sec-head rv"><h2>Selected work<sup>({len(FEATURED):02d})</sup></h2><a class="btn" href="work.html">All projects <span class="arrow">↗</span></a></div>
+<div class="sec-head rv"><h2>Selected work<sup>({len(feat):02d})</sup></h2><a class="btn" href="work.html">All projects <span class="arrow">↗</span></a></div>
 <div class="grid">{cards}</div>
 </section>
 
@@ -295,9 +304,9 @@ def build_index():
 <section class="sec" style="padding-top:0">
 <div class="sec-head rv"><h2>Off the clock</h2><a class="btn" href="fun.html">Fun stuff <span class="arrow">↗</span></a></div>
 <div class="grid">
-<a class="card w4 rv" href="fun.html#music"><div class="media"><img loading="lazy" src="assets/img/elementary.jpg" alt="Elementary album cover"></div><div class="meta"><h3><span class="no">♫</span>Music</h3><span class="tag mono mute">Spotify · Apple Music</span></div></a>
 <a class="card w4 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano</h3><span class="tag mono mute">@azrin · 4.3K subs</span></div></a>
 <a class="card w4 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming</h3><span class="tag mono mute">@theshadybeanie</span></div></a>
+<a class="card w4 rv" href="fun.html#music"><div class="media"><img loading="lazy" src="assets/img/elementary.jpg" alt="Elementary album cover"></div><div class="meta"><h3><span class="no">♫</span>Music</h3><span class="tag mono mute">Spotify · Apple Music</span></div></a>
 </div></section>
 '''
     s += contact_block() + foot('')
@@ -306,20 +315,26 @@ def build_index():
 # ---------- work ----------
 def build_work():
     counts = {c: sum(1 for p in PROJECTS if p['cat'] == c) for c in ('client', 'pitch', 'personal')}
-    cards = ''.join(card(p, i + 1, '', 'w6' if i % 3 else 'w12' if i == 0 else 'w6', with_cat=True) for i, p in enumerate(PROJECTS))
-    # simpler consistent layout
-    cards = ''.join(card(p, i + 1, '', 'w4' if i >= 3 else 'w4 tall', with_cat=True) for i, p in enumerate(PROJECTS))
-    arch = ''.join(f'<a class="rv" href="{r["url"]}" target="_blank" rel="noopener"><div class="media"><img loading="lazy" src="{r["img"]}" alt="{E(r["title"])}"></div><p><span class="mono">{i+1:02d}</span>{E(r["title"])}</p></a>' for i, r in enumerate(behance_archive()))
+    by = {p['slug']: p for p in PROJECTS}
+    ordered = [by[s] for s in WORK_ORDER if s in by] + [p for p in PROJECTS if p['slug'] not in WORK_ORDER]
+    top, rest = ordered[:WORK_CAP], ordered[WORK_CAP:]
+    cards = ''.join(card(p, i + 1, '', 'w4' if i >= 3 else 'w4 tall', with_cat=True) for i, p in enumerate(top))
+    more = ''.join(f'<li data-cat="{p["cat"]}"><a href="work/{p["slug"]}.html"><span class="mono acc">{i + 1 + WORK_CAP:02d}</span><b>{E(p["title"])}</b><span class="mute">{E(p["sub"])}</span><span class="mono mute">{E(p["tag"])}</span><span class="mono mute">{E(p["year"])}</span><span class="arrow">↗</span></a></li>' for i, p in enumerate(rest))
+    more_html = f'<div class="more-work"><p class="mono mute">More projects</p><ul class="more-list">{more}</ul></div>' if rest else ''
+    arch_rows = behance_archive()[3:]
+    arch = ''.join(f'<a class="rv" href="{r["url"]}" target="_blank" rel="noopener"><div class="media"><img loading="lazy" src="{r["img"]}" alt="{E(r["title"])}"></div><p><span class="mono">{i+1:02d}</span>{E(r["title"])}</p></a>' for i, r in enumerate(arch_rows))
     s = head('Work | Azrin Hilmi', 'Selected motion, 3D, VFX and AR projects by Azrin Hilmi.', '', 'Work')
     s += f'''
 <section class="phero"><h1>Work<sup>({len(PROJECTS):02d})</sup></h1>
 <p>Client campaigns, creative-approach visuals for pitches, and the personal projects where I try things first. <span class="mute">Disclaimer: the big ideas aren’t always mine. I help bring them to life visually.</span></p></section>
 <section class="wrap">
 <div class="filters"><button class="on" data-f="all">All<sup>{len(PROJECTS)}</sup></button><button data-f="client">Client work<sup>{counts["client"]}</sup></button><button data-f="pitch">Pitch visuals<sup>{counts["pitch"]}</sup></button><button data-f="personal">Personal<sup>{counts["personal"]}</sup></button></div>
-<div class="grid">{cards}</div></section>
+<div class="grid">{cards}</div>
+{more_html}</section>
 <section class="sec">
-<div class="sec-head rv"><h2>Archive<sup>(63)</sup></h2><a class="btn" href="{BEH}" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a></div>
-<div class="archive">{arch}</div></section>
+<div class="sec-head rv"><h2>Archive<sup>({len(arch_rows)})</sup></h2><a class="btn" href="{BEH}" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a></div>
+<div class="archive collapsed" style="--cap:{ARCHIVE_PREVIEW}">{arch}</div>
+<div style="margin-top:28px"><button class="btn archive-toggle" type="button" data-more="Show all {len(arch_rows)}" data-less="Show fewer">Show all {len(arch_rows)}</button></div></section>
 '''
     s += contact_block() + foot('')
     write('work.html', s)
@@ -408,17 +423,10 @@ def ig_html(user):
 def build_fun():
     s = head('Fun stuff | Azrin Hilmi', 'Music, piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
     s += f'''
-<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m making music, at the piano or in a game. Here’s where that ends up.</p></section>
+<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. And sometimes making music. Here’s where that ends up.</p></section>
 <section class="wrap">
-<div class="chan" id="music">
-<div class="rv"><p class="mono mute">01 / Music</p><h3>Azrin Hilmi<br><span class="handle">on repeat</span></h3>
-<p>Producer, songwriter and the guy who also does the sound on his own edits. Releases since 2015, most recently the album <em>Elementary</em> (2025).</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="{SPOT}" target="_blank" rel="noopener"><span class="dot"></span>Spotify</a><a class="btn" href="{APPLE}" target="_blank" rel="noopener">Apple Music <span class="arrow">↗</span></a></div></div>
-<div class="rv music-embeds"><iframe loading="lazy" src="https://open.spotify.com/embed/artist/5kXXfUbkkZ1rOuRJvo94XW?theme=0" title="Azrin Hilmi on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<iframe loading="lazy" src="https://embed.music.apple.com/us/album/elementary/1809824569" title="Elementary on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe></div>
-</div>
 <div class="chan" id="piano">
-<div class="rv"><p class="mono mute">02 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
+<div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
 <p>Cinematic piano. Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m. Constantly creating. Trust the process.</p>
 <div class="stats2 mono mute"><div><b>4.35K</b>Subscribers</div></div>
 <a class="btn solid" href="{YT1}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
@@ -426,7 +434,7 @@ def build_fun():
 <div class="vids rv">{vids_html(YT_PIANO)}</div>
 </div>
 <div class="chan" id="gaming">
-<div class="rv"><p class="mono mute">03 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
+<div class="rv"><p class="mono mute">02 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
 <p>GTA chaos, Resident Evil first-timers and short clips of things going wrong. “That was no accident. It was by design.”</p>
 <a class="btn solid" href="{YT2}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUAc9lAX4KEHYfmTqNOiOThw&rel=0" title="Latest gaming uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -437,6 +445,13 @@ def build_fun():
 {ig_html('theshadybeanie')}
 <div class="ig-head rv"><h3>@azrinclips</h3><a class="btn" href="{IG2}" target="_blank" rel="noopener">Follow on Instagram <span class="arrow">↗</span></a></div>
 {ig_html('azrinclips')}
+</div>
+<div class="chan chan-side" id="music">
+<div class="rv"><p class="mono mute">03 / Music</p><h3>Azrin Hilmi<br><span class="handle">on repeat</span></h3>
+<p>Producer, songwriter and the guy who also does the sound on his own edits. Releases since 2015, most recently the album <em>Elementary</em> (2025).</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="{SPOT}" target="_blank" rel="noopener"><span class="dot"></span>Spotify</a><a class="btn" href="{APPLE}" target="_blank" rel="noopener">Apple Music <span class="arrow">↗</span></a></div></div>
+<div class="rv music-embeds"><iframe loading="lazy" src="https://open.spotify.com/embed/artist/5kXXfUbkkZ1rOuRJvo94XW?theme=0" title="Azrin Hilmi on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<iframe loading="lazy" src="https://embed.music.apple.com/us/album/elementary/1809824569" title="Elementary on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe></div>
 </div>
 </section>
 <script async src="https://www.instagram.com/embed.js"></script>
@@ -449,7 +464,7 @@ def build_misc():
     write('.nojekyll', '')
     write('assets/img/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141414"/><g font-family="Inter Tight, Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="-1.6"><text x="9" y="41" fill="#ff4d1f" fill-opacity=".25">AH</text><text x="12.5" y="41" fill="#ff4d1f" fill-opacity=".5">AH</text><text x="16" y="41" fill="#efede8">AH</text></g></svg>')
     write('404.html', head('Not found | Azrin Hilmi', 'Page not found', '/', '') + '<section class="phero"><h1>404</h1><p>This frame didn’t render. <a class="acc" href="/">Back home →</a></p></section>' + foot('/'))
-    write('README.md', '# azrin.me\n\nPortfolio of Azrin Hilmi. Static site served by GitHub Pages.\n\nRebuild pages: `python3 build/build.py` (set `AZ_EMAIL`, `BEHOLD_1`, `BEHOLD_2` env vars to add an email and live Instagram feeds).\n')
+    write('README.md', '# azrin.me\n\nPortfolio of Azrin Hilmi. Static site served by GitHub Pages.\n\nAdding a project: add it to PROJECTS in build/build.py. HOME_CAP (6) limits the home page, WORK_CAP (12) limits big cards on the Work page and the rest become a compact list, ARCHIVE_PREVIEW (10) limits the Behance archive before Show all.\n\nRebuild pages: `python3 build/build.py` (set `AZ_EMAIL`, `BEHOLD_1`, `BEHOLD_2` env vars to add an email and live Instagram feeds).\n')
 
 if __name__ == '__main__':
     build_index(); build_work(); build_projects(); build_about(); build_fun(); build_misc()
