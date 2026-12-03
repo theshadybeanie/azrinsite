@@ -37,7 +37,7 @@
   }
 
   // text scramble
-  const chars='!<>-_\\/[]{}—=+*^?#AZRIN';
+  const chars='!<>-_\\/[]{}=+*^?#AZRIN';
   $$('[data-scramble]').forEach(el=>{
     const final=el.textContent; let frame=0; const len=final.length;
     const q=[...final].map((ch,i)=>({ch,start:Math.floor(Math.random()*20),end:Math.floor(Math.random()*20)+20+i}));
@@ -80,7 +80,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
   }
 
-  // live Instagram via Behold feed (optional) — set data-behold="FEED_ID"
+  // live Instagram via Behold feed (optional): set data-behold="FEED_ID"
   $$('[data-behold]').forEach(async grid=>{
     const id=grid.dataset.behold; if(!id) return;
     try{

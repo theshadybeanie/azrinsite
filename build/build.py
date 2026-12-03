@@ -28,34 +28,34 @@ def embed(ccv):  # self-hosted copy of the Behance (Adobe CCV) film
     return {'type': 'film', 'src': f'assets/video/{ccv}.mp4', 'poster': f'assets/video/{ccv}.jpg'}
 
 PROJECTS = [
-  dict(slug='dakar-2027', title='Dakar 2027', sub='Challenge the Impossible — a fully AI cinematic concept film',
+  dict(slug='dakar-2027', title='Dakar 2027', sub='Challenge the Impossible. A fully AI cinematic concept film',
        client='Dakar Rally (opening-ceremony pitch)', year='2026', role='AI film · Direction · Edit', cat='personal', tag='AI Film / Seedance',
        cover=W + 'dakar_40.jpg', hover=M + 'dakar_loop.mp4',
-       lede='What if the Dakar opening began the way every great driver started — imagining a machine doing something it shouldn’t be able to do?',
+       lede='What if the Dakar opening began the way every great driver started, by imagining a machine doing something it shouldn’t be able to do?',
        body=['A 72-second cinematic concept film for a Dakar 2027 opening-ceremony proposal, built around the platform “Challenge the Impossible”: imagine it, build it, push it, unleash it.',
-             'Kids in a Saudi classroom build an impossible dune out of books, cardboard and sand. Their toy Dakar buggy launches off the ramp and, through a match cut, becomes the real machine — joined by bike, car and truck tearing across the desert into a live feat in front of the crowd.',
-             'Every shot was generated with Seedance and then directed, sequenced and cut by me — from first prompt to final edit.'],
+             'Kids in a Saudi classroom build an impossible dune out of books, cardboard and sand. Their toy Dakar buggy launches off the ramp and, through a match cut, becomes the real machine. Bike, car and truck join in, tearing across the desert into a live feat in front of the crowd.',
+             'Every shot was generated with Seedance and then directed, sequenced and cut by me, from the first prompt to the final edit.'],
        gallery=[{'type': 'film', 'src': 'assets/video/dakar-film.mp4', 'poster': 'assets/video/dakar-film.jpg'},
                 img(W + 'dakar_8.jpg', True), img(W + 'dakar_12.jpg', True), img(W + 'dakar_24.jpg'),
                 img(W + 'dakar_28.jpg', True), img(W + 'dakar_36.jpg', True), vid('dakar_loop'),
                 img(W + 'dakar_48.jpg', True), img(W + 'dakar_52.jpg', True), img(W + 'dakar_56.jpg'), img(W + 'dakar_64.jpg')]),
-  dict(slug='far-cry-6-twitch', title='Far Cry 6 × Twitch', sub='The Lion’s Den — interactive escape room',
+  dict(slug='far-cry-6-twitch', title='Far Cry 6 × Twitch', sub='The Lion’s Den, an interactive escape room',
        client='Ubisoft × Twitch', year='2023', role='3D · Motion · UI animation', cat='client', tag='3D / Interactive',
        cover=W + 'fc_cover.jpg', hover=M + 'fc_g1.mp4',
-       lede='A point-and-click digital escape room set in the world of Far Cry 6 — played live on Twitch, where the audience solves the puzzles together with the streamer.',
+       lede='A point-and-click digital escape room set in the world of Far Cry 6 and played live on Twitch, where the audience solves the puzzles together with the streamer.',
        body=['The Lion’s Den uses Twitch as more than a broadcast channel: chat becomes a co-op controller, so viewers collaborate on clues, inventory items and story beats in real time.',
-             'I built and animated interactive 3D props, environment beats and in-game UI moments — from the ornate lion doors and El Presidente’s desk to inspectable inventory objects.'],
+             'I built and animated interactive 3D props, environment beats and in-game UI moments, from the ornate lion doors and El Presidente’s desk to inspectable inventory objects.'],
        link='https://www.behance.net/gallery/183390135/Far-Cry-6-x-Twitch-Interactive-Escape-Room-Experience',
        gallery=[embed('UhmPZ4iUrc7'), vid('fc_g1'), vid('fc_9d43fd183390135.65532b18b06b1'), vid('fc_4991a5183390135.65532b18ae3fc'),
                 vid('fc_98998b183390135.65532b18aefbc'), vid('fc_9cea0b183390135.65532b18afa81'),
                 img(W + 'fc_874751183390135.65532b684a1aa.jpg', True), img(W + 'fc_5d0ef8183390135.65532b684af68.jpg', True),
                 vid('fc_a00e2b183390135.6555e0f8bffb5'), vid('fc_6a8bb9183390135.65570f3949727'), vid('fc_8d3132183390135.65570f394a15e'),
                 img(W + 'fc_45a556183390135.65532b1cbf949.jpg'), img(W + 'fc_48016b183390135.6553299735af9.jpg', True), img(W + 'fc_7876ae183390135.6553299737390.jpg', True)]),
-  dict(slug='lego-star-wars-ar', title='LEGO Star Wars', sub='Return of the Jedi 40th — AR experience',
+  dict(slug='lego-star-wars-ar', title='LEGO Star Wars', sub='Return of the Jedi 40th AR experience',
        client='LEGO', year='2023', role='3D · AR · Motion', cat='client', tag='AR / 3D',
        cover=W + 'lg_cover.jpg', hover=M + 'lg_018088182013277.652fe4edeaa5f.mp4',
        lede='To celebrate 40 years of Return of the Jedi, LEGO invited fans to step inside the film’s most famous moments through a multi-experience augmented reality campaign.',
-       body=['From the Emperor’s Throne Room to lightsaber duels and an X-Wing fly-by, each AR moment drops a buildable LEGO set into the fan’s real world — ready to film and share.',
+       body=['From the Emperor’s Throne Room to lightsaber duels and an X-Wing fly-by, each AR moment drops a buildable LEGO set into the fan’s real world, ready to film and share.',
              'I worked on the 3D set turntables, AR scene animation and campaign motion assets.'],
        link='https://www.behance.net/gallery/182013277/Lego-Star-Wars-AR-Experience',
        gallery=[embed('CpWYK5yCvcU'), vid('lg_018088182013277.652fe4edeaa5f'), vid('lg_c9cf5c182013277.652fe4eadf522'),
@@ -63,7 +63,7 @@ PROJECTS = [
                 embed('Q2hacfqrKh2'), embed('DxSjUzuHS5H'), embed('9W8yrItX2W4'), embed('7jndyytD-yr'),
                 img(W + 'lg_77355a182013277.653a87e547a0d.jpg', True), img(W + 'lg_94a2c3182013277.653a87e546ba0.jpg', True),
                 img(W + 'lg_fccc17182013277.653a87e591814.jpg', True), img(W + 'lg_37ed0b182013277.653a87e5926b0.jpg', True)]),
-  dict(slug='nike-member-days', title='Nike Member Days', sub='FA23 — a sense of belonging',
+  dict(slug='nike-member-days', title='Nike Member Days', sub='FA23: a sense of belonging',
        client='Nike', year='2023', role='Motion · 3D characters', cat='client', tag='Motion',
        cover=W + 'nk_cover.jpg', hover=M + 'nk_cc0342183381457.65421018da361.mp4',
        lede='Nike Member Days are the brand’s semi-annual celebration of its community. For August 2023, the brief was simple: make members feel they truly belong.',
@@ -77,78 +77,78 @@ PROJECTS = [
                 img(W + 'nk_d6a905183381457.653f5e96a2d51.jpg'), img(W + 'nk_5b5f6e183381457.692da607310e5.jpg')]),
   dict(slug='despicable-me-4', title='Despicable Me 4', sub='Fake out-of-home social campaign',
        client='Universal Pictures', year='2024', role='3D · VFX · Compositing', cat='pitch', tag='FOOH / VFX',
-       cover=D.format(11), lede='A series of fake out-of-home (FOOH) social films that let the Minions loose on the streets of London — each built around a hook designed to stop the scroll.',
-       body=['Jr. Gru Statue Reveal: Minions unveil a larger-than-life statue of baby Gru — “Is this Gru’s baby?”',
-             'Gru’s Family On The Run: a red double-decker packed with Gru’s family, luggage and stowaway Minions — “Where are they going?”',
+       cover=D.format(11), lede='A series of fake out-of-home (FOOH) social films that let the Minions loose on the streets of London, each built around a hook designed to stop the scroll.',
+       body=['Jr. Gru Statue Reveal: Minions unveil a larger-than-life statue of baby Gru. “Is this Gru’s baby?”',
+             'Gru’s Family On The Run: a red double-decker packed with Gru’s family, luggage and stowaway Minions. “Where are they going?”',
              'Mega Minion Test Tube: a classic red telephone box transformed into a giant test tube with a squished Mega Minion inside.'],
        gallery=[deck(11), deck(12, True), deck(13, True), deck(10)]),
-  dict(slug='ibm-watsonx', title='IBM watsonx', sub='Multiply the Power — generative AI showcase',
+  dict(slug='ibm-watsonx', title='IBM watsonx', sub='Multiply the Power: a generative AI showcase',
        client='IBM', year='2023', role='Motion · Generative visuals', cat='pitch', tag='Motion / Experiential',
        cover=D.format(14), lede='An immersive showcase for IBM’s generative AI platform, guided by a subject-matter expert through a sequence of animated states.',
-       body=['Attract — a rhythmic, glowing resting animation that represents contained energy and power, underscored by an ambient soundtrack.',
-             'Start — a tap releases that energy: the form scales, zooms and resolves into the watsonx logo, marking the start of the conversation.'],
+       body=['Attract: a rhythmic, glowing resting animation that represents contained energy and power, underscored by an ambient soundtrack.',
+             'Start: a tap releases that energy: the form scales, zooms and resolves into the watsonx logo, marking the start of the conversation.'],
        gallery=[deck(14), deck(16, True), deck(15, True)]),
   dict(slug='hrb-x-nba', title='HRB × NBA', sub='IMC Think Big 2024',
        client='HRB × NBA', year='2024', role='Motion · UI animation', cat='pitch', tag='Motion / AI',
-       cover=D.format(6), lede='An integrated campaign concept pairing the NBA with an AI-powered experience — where even the loading screen becomes part of the show.',
+       cover=D.format(6), lede='An integrated campaign concept pairing the NBA with an AI-powered experience, where even the loading screen becomes part of the show.',
        body=['“AI Can Show Up”: while users wait for AI processing, interactive animation turns the loading step into an engaging, entertaining moment that showcases the magic of the tech.'],
        gallery=[deck(6), deck(7)]),
-  dict(slug='the-batman', title='The Batman', sub='AR activation — enter Gotham',
+  dict(slug='the-batman', title='The Batman', sub='AR activation: enter Gotham',
        client='Warner Bros.', year='2022', role='AR · Motion', cat='pitch', tag='AR',
-       cover=D.format(23), lede='An AR portal that drops fans into Gotham City — where the lucky ones might just meet Batman in the scene.',
+       cover=D.format(23), lede='An AR portal that drops fans into Gotham City, where the lucky ones might just meet Batman in the scene.',
        body=['Flip to the front camera and a series of Batman face filters put fans directly into the new film, ready to share across Instagram, Snapchat and TikTok.'],
        gallery=[deck(23), deck(24)]),
   dict(slug='john-wick-caravaggio', title='John Wick: Chapter 4', sub='“Caravaggio” NFT ticket activation',
        client='Lionsgate', year='2023', role='3D · Motion', cat='pitch', tag='Web3 / 3D',
-       cover=D.format(19), lede='Pre-purchase a film ticket, receive an NFT ticket — and unlock a microsite to generate your own bespoke assassin avatar.',
+       cover=D.format(19), lede='Pre-purchase a film ticket, receive an NFT ticket and unlock a microsite to generate your own bespoke assassin avatar.',
        body=['Fans share their assassin on social and unlock exclusive clips, turning a ticket purchase into a collectible piece of the John Wick world.'],
        gallery=[deck(19), deck(20)]),
-  dict(slug='tiger-beer', title='Tiger Beer', sub='3D effect visual trick — truck billboard',
+  dict(slug='tiger-beer', title='Tiger Beer', sub='3D effect visual trick on a truck billboard',
        client='Tiger Beer', year='2021', role='3D · Anamorphic', cat='pitch', tag='3D / Anamorphic',
        cover=D.format(21), lede='Bringing the anamorphic billboard trick to a moving truck: the bottle and the tiger appear to burst out of the screen.',
        body=['White framing lines define the screen plane and split background, midground and foreground; combined with depth-of-field blur, the brain reads the CG as popping out into the street.'],
        gallery=[deck(21), deck(22)]),
   dict(slug='7up-india', title='7UP India', sub='Super Refresher',
        client='PepsiCo × 7UP', year='2022', role='AR · Motion', cat='pitch', tag='AR',
-       cover=D.format(17), lede='Scan a 7UP bottle to unlock the Anirudh party AR face filter — a refresh for your look, set to Anirudh’s music.',
+       cover=D.format(17), lede='Scan a 7UP bottle to unlock the Anirudh party AR face filter. A refresh for your look, set to Anirudh’s music.',
        body=[], gallery=[deck(17), deck(18)]),
   dict(slug='pepsi-eafc', title='Pepsi × EA FC', sub='AR celebration add-on',
        client='Pepsi', year='2023', role='AR · 3D', cat='pitch', tag='AR',
-       cover=D.format(27), lede='Scan the new Pepsi can and watch football stars perform their iconic celebrations in AR — with the latest EA FC tracks and new kits in action.',
+       cover=D.format(27), lede='Scan the new Pepsi can and watch football stars perform their iconic celebrations in AR, with the latest EA FC tracks and new kits in action.',
        body=['Scan → watch & enjoy → snap & share: a simple three-step journey designed for stories.'],
        gallery=[deck(27), deck(28), deck(29)]),
-  dict(slug='mountain-dew-penalty-shooter', title='Mountain Dew', sub='Penalty Shooter — Web AR game',
+  dict(slug='mountain-dew-penalty-shooter', title='Mountain Dew', sub='Penalty Shooter, a Web AR game',
        client='Mountain Dew', year='2022', role='AR · Game visuals', cat='pitch', tag='Web AR',
        cover=D.format(30), lede='How many penalties can you score in 60 seconds? A one-thumb Web AR game on a Mountain Dew-branded pitch.',
        body=['Tap to aim, hold and release to shoot. Leaderboards, friend challenges, power-ups and daily challenges keep players coming back.'],
        gallery=[deck(30), deck(31)]),
-  dict(slug='united-green-nfts', title='United Airlines', sub='Green NFTs — the Metaforest',
+  dict(slug='united-green-nfts', title='United Airlines', sub='Green NFTs in the Metaforest',
        client='United Airlines', year='2022', role='3D · Motion', cat='pitch', tag='3D / Web3',
-       cover=D.format(25), lede='United customers turn their mileage into digital trees in a shared Metaforest — and claim them as unique NFTs.',
+       cover=D.format(25), lede='United customers turn their mileage into digital trees in a shared Metaforest and claim them as unique NFTs.',
        body=['Each tree doubles as a ticket to an exclusive Forest Gig.'],
        gallery=[deck(25), deck(26)]),
   dict(slug='spatial-audio', title='Spatial Audio', sub='In-store AR experience',
        client='Apple × Beats', year='2022', role='AR · Motion', cat='pitch', tag='AR',
        cover=D.format(32), lede='An in-store AR moment that makes spatial audio something you can see.',
        body=[], gallery=[deck(32), deck(33)]),
-  dict(slug='vans-classics', title='Vans', sub='This is Classics — AR portal hunt',
+  dict(slug='vans-classics', title='Vans', sub='This is Classics AR portal hunt',
        client='Vans', year='2022', role='AR · Motion', cat='pitch', tag='AR',
-       cover=D.format(34), lede='Hidden Vans stickers around the Classics Heritage room open AR portals into the history of each iconic model — no app needed.',
+       cover=D.format(34), lede='Hidden Vans stickers around the Classics Heritage room open AR portals into the history of each iconic model. No app needed.',
        body=[], gallery=[deck(34), deck(35)]),
-  dict(slug='twitch-uber-eats', title='Twitch × Uber Eats', sub='Custom activation — influencer program',
+  dict(slug='twitch-uber-eats', title='Twitch × Uber Eats', sub='Custom activation and influencer program',
        client='Twitch × Uber Eats', year='2024', role='Motion · Stream graphics', cat='pitch', tag='Gaming / Stream',
        cover=D.format(36), lede='A custom in-stream activation and influencer program bringing Uber Eats into the games streamers already play.',
        body=[], gallery=[deck(36), deck(37)]),
   dict(slug='personal-3d-motion', title='Personal Work', sub='Stills, shorts and scenes',
        client='Self-initiated', year='Ongoing', role='3D · Motion · VFX', cat='personal', tag='3D / Motion',
-       cover=D.format(39), lede='Environments, landmarks, animation and VFX — the playground where new tools and ideas get tested first.',
+       cover=D.format(39), lede='Environments, landmarks, animation and VFX. The playground where new tools and ideas get tested first.',
        body=['Featured here: “There’s Always A City” (Unreal Engine, Blender, DaVinci Resolve) and “Spider-Verse Basketball” (Blender, After Effects).', 'Built mostly in Blender and Unreal Engine, finished in After Effects and DaVinci Resolve. Browse the full archive below or on Behance.'],
        link=BEH, gallery=[embed('EzeyGWHUYcE'), embed('9kCX7dVDF7m'), embed('U4fez29DE6S'), deck(39), embed('Pbtc6umecWy'), embed('VDFsypyrTMC'), deck(40)]),
 ]
-PITCH_NOTE = 'Creative-approach visuals produced at UNIT9 / partner studios. The ideas belong to the wider creative team — my part was bringing them to life visually.'
+PITCH_NOTE = 'Creative-approach visuals produced at UNIT9 / partner studios. The ideas belong to the wider creative team. My part was bringing them to life visually.'
 
 FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman']
-# (file, alt, treatment) — 'mono' = white silhouette, 'gray' = greyscale keeps inner detail; colour on hover
+# (file, alt, treatment): 'mono' = white silhouette, 'gray' = greyscale keeps inner detail; colour on hover
 CLIENTS = [('deutschetelekom', 'Deutsche Telekom', 'mono'), ('deutschebahn', 'Deutsche Bahn', 'mono'), ('lego', 'LEGO', 'gray'),
            ('nike', 'Nike', 'mono'), ('ubisoft', 'Ubisoft', 'mono'), ('twitch', 'Twitch', 'mono'), ('universal', 'Universal Pictures', 'mono'),
            ('ibm', 'IBM', 'mono'), ('warnerbros', 'Warner Bros.', 'inv'), ('pepsi', 'Pepsi', 'gray'), ('mountaindew', 'Mountain Dew', 'gray'),
@@ -156,8 +156,8 @@ CLIENTS = [('deutschetelekom', 'Deutsche Telekom', 'mono'), ('deutschebahn', 'De
            ('ubereats', 'Uber Eats', 'mono'), ('nba', 'NBA', 'mono')]
 
 YT_PIANO = [('GxfMmX8Ly34', 'I know that I’m so far away.'), ('Vlsdi9NtZTo', 'The Most Emotional Spider-Man Piano Tribute'),
-            ('4M2JkXNmKNM', 'the Brand New Day theme is actually genius'), ('oxc3XNJLywk', 'laufey – from the start'),
-            ('tFYWM2ZbwoY', 'hope – xavier’s theme (days of future past)'), ('ysVCDYShf2U', 'the most emotional scene in No Way Home'),
+            ('4M2JkXNmKNM', 'the Brand New Day theme is actually genius'), ('oxc3XNJLywk', 'laufey - from the start'),
+            ('tFYWM2ZbwoY', 'hope - xavier’s theme (days of future past)'), ('ysVCDYShf2U', 'the most emotional scene in No Way Home'),
             ('bZOZlko-r54', 'Andrew Garfield’s Spider-Man theme'), ('y9uk6aE2H6Y', 'sometimes we all need a little help.')]
 YT_GAME = [('gg20VES3AKo', 'i’m still in key lento 🙏'), ('F8HFmNwClY0', 'you can get FINED in GTA6! 😔'),
            ('KQ0yLSCLMiA', 'the Steph Curry shot in GTA 6! 🔥'), ('pNKhP_8gTsg', 'GTA 6 conspiracy theories 😱'),
@@ -180,7 +180,7 @@ NAV = [('Home', 'index.html'), ('Work', 'work.html'), ('About', 'about.html'), (
 def head(title, desc, root, active, loader=False, og=None):
     navs = ''.join(f'<a href="{root}{h}"{" class=on" if n == active else ""}><sup>{i+1:02d}</sup>{n}</a>' for i, (n, h) in enumerate(NAV))
     og = og or root + 'assets/img/og.jpg'
-    ld = '''<div class="loader" aria-hidden="true"><div class="row mono"><span>Loading assets</span><span>Azrin Hilmi — Portfolio</span></div><div class="count">000</div><div class="bar"><i></i></div><div class="row mono mute"><span>Kuala Lumpur, MY</span><span>Motion · 3D · VFX</span></div></div>''' if loader else ''
+    ld = '''<div class="loader" aria-hidden="true"><div class="row mono"><span>Loading assets</span><span>Azrin Hilmi / Portfolio</span></div><div class="count">000</div><div class="bar"><i></i></div><div class="row mono mute"><span>Kuala Lumpur, MY</span><span>Motion · 3D · VFX</span></div></div>''' if loader else ''
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -196,7 +196,7 @@ def head(title, desc, root, active, loader=False, og=None):
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 {ld}
-<header class="hdr"><a class="logo" href="{root}index.html" aria-label="Azrin Hilmi — home"><b>A<em>*/*</em>H</b><span>Azrin Hilmi</span></a>
+<header class="hdr"><a class="logo" href="{root}index.html" aria-label="Azrin Hilmi, home"><b>A<em>*/*</em>H</b><span>Azrin Hilmi</span></a>
 <nav class="nav" aria-label="Primary">{navs}</nav><button class="menu-btn" aria-label="Toggle menu">Menu</button></header>
 <main id="main">'''
 
@@ -211,7 +211,7 @@ def contact_block():
 
 def foot(root):
     return f'''</main>
-<footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi — Kuala Lumpur</span>
+<footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi, Kuala Lumpur</span>
 <nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
 <span>Still not an engineer.</span></footer>
 <div class="lb" role="dialog" aria-label="Image viewer"></div>
@@ -235,27 +235,27 @@ def build_index():
     layout = ['w8', 'w4 tall', 'w4 tall', 'w8', 'w6', 'w6', 'w6', 'w6']
     cards = ''.join(card(by[s], i + 1, '', layout[i]) for i, s in enumerate(FEATURED))
     marquee = ''.join(f'<span class="logo-item {t}"><img src="assets/logos/{f}.svg" alt="{E(a)}" loading="lazy"></span>' for f, a, t in CLIENTS) * 2
-    services = [('Motion Design', 'Campaign films, social cut-downs, UI and product animation — from storyboard to final render.'),
+    services = [('Motion Design', 'Campaign films, social cut-downs, UI and product animation, from storyboard to final render.'),
                 ('3D & Environments', 'Hero props, product shots and full environments built in Blender and Unreal Engine.'),
                 ('VFX & Compositing', 'FOOH, anamorphic billboards, CG integration and clean-up that holds up on a phone screen and a billboard.'),
                 ('AR & Interactive', 'Face filters, portals and Web AR moments designed for scanning, playing and sharing.'),
                 ('Pitch Visuals', 'Creative-approach decks, key visuals and moving mock-ups that help ideas win the room.'),
-                ('Editing', 'Showreels, case-study films and edits with rhythm — cut by someone who also makes music.')]
+                ('Editing', 'Showreels, case-study films and edits with rhythm, cut by someone who also makes music.')]
     svc = ''.join(f'<li><span class="idx">{i+1:02d}</span><div><h4>{a}</h4><p>{b}</p></div></li>' for i, (a, b) in enumerate(services))
     tools = ['After Effects', 'Premiere Pro', 'Photoshop', 'Blender', 'Unreal Engine', 'DaVinci Resolve']
     plats = ['Social', 'AR / Web', 'Experiential', 'Broadcast & OOH', 'Gaming & Streaming', 'Pitch']
-    tl = [('2019', 'Graduated — B.Eng. Petroleum Engineering', 'Didn’t become an engineer'),
-          ('2019 — 2021', 'Freelance VFX artist', 'Malaysian brands & clients'),
-          ('2021 — 2024', 'Motion designer / video editor', 'UNIT9 — global production company'),
-          ('Now', 'Motion designer', 'Customlytics — app marketing agency, Berlin')]
+    tl = [('2019', 'Graduated, B.Eng. Petroleum Engineering', 'Didn’t become an engineer'),
+          ('2019 to 2021', 'Freelance VFX artist', 'Malaysian brands & clients'),
+          ('2021 to 2024', 'Motion designer / video editor', 'UNIT9, global production company'),
+          ('Now', 'Motion designer', 'Customlytics, app marketing agency, Berlin')]
     tlh = ''.join(f'<li><span class="mono acc">{a}</span><h4>{b}</h4><span class="mono mute">{c}</span></li>' for a, b, c in tl)
-    s = head('Azrin Hilmi — Motion Designer, 3D & VFX Artist', 'Portfolio of Azrin Hilmi, a motion designer and 3D/VFX artist in Kuala Lumpur creating campaign visuals for LEGO, Nike, Ubisoft, Twitch, Universal and more.', '', 'Home', loader=True)
+    s = head('Azrin Hilmi | Motion Designer, 3D & VFX Artist', 'Portfolio of Azrin Hilmi, a motion designer and 3D/VFX artist in Kuala Lumpur creating campaign visuals for LEGO, Nike, Ubisoft, Twitch, Universal and more.', '', 'Home', loader=True)
     s += f'''
 <section class="hero">
 <video class="loop" muted loop playsinline autoplay preload="auto" poster="assets/media/hero.jpg" src="assets/media/hero.mp4"></video>
 <div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Kuala Lumpur, MY</span></div>
 <h1>I make <span class="scr" data-scramble>brands, games</span> and campaigns <span class="scr" data-scramble>move.</span></h1>
-<div class="hero-foot"><p>Motion, 3D and VFX for global brands — from AR filters and fake out-of-home films to interactive game worlds streamed live on Twitch.</p>
+<div class="hero-foot"><p>Motion, 3D and VFX for global brands. From AR filters and fake out-of-home films to interactive game worlds streamed live on Twitch.</p>
 <a class="btn solid" href="#reel"><span class="dot"></span>Watch showreel</a></div>
 <span class="scroll-cue mono mute">Scroll ↓</span>
 </section>
@@ -266,7 +266,7 @@ def build_index():
 </section>
 
 <section class="sec intro">
-<div class="intro-grid"><span class="idx rv">( 01 ) — Intro</span>
+<div class="intro-grid"><span class="idx rv">( 01 ) Intro</span>
 <p class="big rv">A petroleum engineer who never became one. <em>Instead I spent the last seven years turning big ideas into motion, 3D and VFX that people stop scrolling for.</em></p></div>
 <div class="stats">
 <div class="stat rv"><div class="n">7<sup>+</sup></div><div class="l mono mute">Years in motion &amp; VFX</div></div>
@@ -281,12 +281,12 @@ def build_index():
 </section>
 
 <section class="sec" id="reel" style="padding-top:0">
-<div class="sec-head rv"><h2>Showreel<sup>(▶)</sup></h2><span class="idx">( 03 ) — 2024</span></div>
+<div class="sec-head rv"><h2>Showreel<sup>(▶)</sup></h2><span class="idx">( 03 ) 2024</span></div>
 <div class="reel-frame rv" data-yt="{REEL}" role="button" tabindex="0" aria-label="Play showreel"><img src="assets/img/reel.jpg" alt="Azrin Hilmi showreel"><span class="play">Play</span></div>
 </section>
 
 <section class="sec" style="padding-top:0">
-<div class="sec-head rv"><h2>How can I help?</h2><span class="idx">( 04 ) — Services</span></div>
+<div class="sec-head rv"><h2>How can I help?</h2><span class="idx">( 04 ) Services</span></div>
 <div class="help-grid">
 <div class="rv"><p class="mono mute">Tools of the trade</p><div class="tags">{''.join(f'<span>{t}</span>' for t in tools)}</div>
 <p class="mono mute" style="margin-top:36px">Made for</p><div class="tags">{''.join(f'<span>{t}</span>' for t in plats)}</div>
@@ -297,8 +297,8 @@ def build_index():
 <section class="sec" style="padding-top:0">
 <div class="sec-head rv"><h2>Off the clock</h2><a class="btn" href="fun.html">Fun stuff <span class="arrow">↗</span></a></div>
 <div class="grid">
-<a class="card w6 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano — @azrin</h3><span class="tag mono mute">4.3K subs</span></div></a>
-<a class="card w6 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming — @theshadybeanie</h3><span class="tag mono mute">GTA · RE · more</span></div></a>
+<a class="card w6 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano: @azrin</h3><span class="tag mono mute">4.3K subs</span></div></a>
+<a class="card w6 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming: @theshadybeanie</h3><span class="tag mono mute">GTA · RE · more</span></div></a>
 </div></section>
 '''
     s += contact_block() + foot('')
@@ -311,10 +311,10 @@ def build_work():
     # simpler consistent layout
     cards = ''.join(card(p, i + 1, '', 'w4' if i >= 3 else 'w4 tall', with_cat=True) for i, p in enumerate(PROJECTS))
     arch = ''.join(f'<a class="rv" href="{r["url"]}" target="_blank" rel="noopener"><div class="media"><img loading="lazy" src="{r["img"]}" alt="{E(r["title"])}"></div><p><span class="mono">{i+1:02d}</span>{E(r["title"])}</p></a>' for i, r in enumerate(behance_archive()))
-    s = head('Work — Azrin Hilmi', 'Selected motion, 3D, VFX and AR projects by Azrin Hilmi.', '', 'Work')
+    s = head('Work | Azrin Hilmi', 'Selected motion, 3D, VFX and AR projects by Azrin Hilmi.', '', 'Work')
     s += f'''
 <section class="phero"><h1>Work<sup>({len(PROJECTS):02d})</sup></h1>
-<p>Client campaigns, creative-approach visuals for pitches, and the personal projects where I try things first. <span class="mute">Disclaimer: the big ideas aren’t always mine — I help bring them to life visually.</span></p></section>
+<p>Client campaigns, creative-approach visuals for pitches, and the personal projects where I try things first. <span class="mute">Disclaimer: the big ideas aren’t always mine. I help bring them to life visually.</span></p></section>
 <section class="wrap">
 <div class="filters"><button class="on" data-f="all">All<sup>{len(PROJECTS)}</sup></button><button data-f="client">Client work<sup>{counts["client"]}</sup></button><button data-f="pitch">Pitch visuals<sup>{counts["pitch"]}</sup></button><button data-f="personal">Personal<sup>{counts["personal"]}</sup></button></div>
 <div class="grid">{cards}</div></section>
@@ -342,9 +342,9 @@ def build_projects():
         note = f'<p class="note">{PITCH_NOTE}</p>' if p['cat'] == 'pitch' else ''
         link = f'<a class="btn" style="margin-top:12px" href="{p["link"]}" target="_blank" rel="noopener">View on Behance <span class="arrow">↗</span></a>' if p.get('link') else ''
         gal = ''.join(gal_item(g) for g in p['gallery'])
-        s = head(f'{p["title"]} — Azrin Hilmi', p['lede'], '../', 'Work')
+        s = head(f'{p["title"]} | Azrin Hilmi', p['lede'], '../', 'Work')
         s += f'''
-<section class="phero"><p class="mono mute" style="margin:0 0 20px">( {i+1:02d} ) — {E(p["tag"])}</p><h1>{E(p["title"])}</h1><p>{E(p["sub"])}</p></section>
+<section class="phero"><p class="mono mute" style="margin:0 0 20px">( {i+1:02d} ) {E(p["tag"])}</p><h1>{E(p["title"])}</h1><p>{E(p["sub"])}</p></section>
 <div class="proj-meta mono mute"><div>Client<b>{E(p["client"])}</b></div><div>Year<b>{E(p["year"])}</b></div><div>Role<b>{E(p["role"])}</b></div><div>Type<b>{ {"client":"Client work","pitch":"Creative approach","personal":"Personal"}[p["cat"]] }</b></div></div>
 <section class="proj-body"><p class="lede rv">{E(p["lede"])}</p><div class="txt rv">{body}{note}{link}</div></section>
 <section class="gallery">{gal}</section>
@@ -363,33 +363,33 @@ def build_about():
              'Two years freelancing as a VFX artist for Malaysian brands.',
              'Three years as a motion designer & editor at an award-winning global production company.',
              'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
-             'Makes music occasionally — about five listeners, on a good day.',
+             'Makes music occasionally. About five listeners, on a good day.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']
     fl = ''.join(f'<li><span class="mono acc">{i+1:02d}</span><span>{E(f)}</span></li>' for i, f in enumerate(facts))
-    s = head('About — Azrin Hilmi', 'About Azrin Hilmi — motion designer, 3D and VFX artist from Kuala Lumpur.', '', 'About')
+    s = head('About | Azrin Hilmi', 'About Azrin Hilmi, motion designer, 3D and VFX artist from Kuala Lumpur.', '', 'About')
     s += f'''
 <section class="phero"><h1>Who’s<br>this guy?</h1></section>
 <section class="wrap" style="padding-bottom:clamp(80px,10vw,140px)"><div class="about-grid">
-<figure class="about-photo rv"><img src="assets/img/azrin-paris.jpg" alt="Azrin Hilmi holding a phone game controller in front of the Eiffel Tower"><figcaption class="mono">Eiffel Tower, Paris — gaming, obviously</figcaption></figure>
+<figure class="about-photo rv"><img src="assets/img/azrin-paris.jpg" alt="Azrin Hilmi holding a phone game controller in front of the Eiffel Tower"><figcaption class="mono">Eiffel Tower, Paris. Gaming, obviously</figcaption></figure>
 <div class="about-copy">
-<p class="lead rv">Hi, I’m Azrin — a motion designer and 3D/VFX artist from Kuala Lumpur who studied to drill for oil and ended up <em>making pixels move</em> instead.</p>
-<p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that put me on a video call with Chris Evans, Sebastian Stan and Anthony Mackie didn’t hurt — it was a reminder that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
-<p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more — AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
-<p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking — my Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
+<p class="lead rv">Hi, I’m Azrin, a motion designer and 3D/VFX artist from Kuala Lumpur who studied to drill for oil and ended up <em>making pixels move</em> instead.</p>
+<p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that put me on a video call with Chris Evans, Sebastian Stan and Anthony Mackie didn’t hurt either. It reminded me that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
+<p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
+<p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
-<p class="rv">Off the clock you’ll find me at the piano, in Vice City (Leonida, GTA 6, finally), or travelling with a controller clipped to my phone — Paris included.</p>
+<p class="rv">Off the clock you’ll find me at the piano, in Vice City, or travelling with a controller clipped to my phone. Paris included.</p>
 <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><a class="btn solid" href="#contact"><span class="dot"></span>Work with me</a><a class="btn" href="index.html#reel">Watch the reel</a></div>
 <ul class="facts rv">{fl}</ul>
 </div></div></section>
 <section class="sec" id="avengers" style="padding-top:0">
-<div class="sec-head rv"><h2>That time I met<br>the Avengers<sup>(true story)</sup></h2><span class="idx">( 02 ) — Hollywood cameo</span></div>
+<div class="sec-head rv"><h2>That time I met<br>the Avengers<sup>(true story)</sup></h2><span class="idx">( 02 ) Hollywood cameo</span></div>
 <p class="rv avg-lede">I entered a random #TeamCap contest for <em>Captain America: Civil War</em> and somehow ended up on a video call with Chris Evans, Sebastian Stan and Anthony Mackie. Marvel even posted it. Proof below, because nobody believes me otherwise.</p>
 <div class="avg-grid">
 <figure class="rv"><div class="reel-frame" data-yt="4kbQjmiDgls" role="button" tabindex="0" aria-label="Play: Chris Evans, Sebastian Stan and Anthony Mackie win fans’ hearts"><img loading="lazy" src="assets/yt/4kbQjmiDgls.jpg" alt=""><span class="play">Play</span></div>
-<figcaption><span class="mono acc">01</span> Chris Evans, Sebastian Stan &amp; Anthony Mackie Win Fans’ Hearts <span class="mono mute">— Marvel Entertainment</span></figcaption></figure>
+<figcaption><span class="mono acc">01</span> Chris Evans, Sebastian Stan &amp; Anthony Mackie Win Fans’ Hearts <span class="mono mute">via Marvel Entertainment</span></figcaption></figure>
 <figure class="rv"><div class="reel-frame" data-yt="lBc9WQT732g" role="button" tabindex="0" aria-label="Play: Chris Evans video calls a Malaysian fan"><img loading="lazy" src="assets/yt/lBc9WQT732g.jpg" alt=""><span class="play">Play</span></div>
-<figcaption><span class="mono acc">02</span> Chris Evans Video Calls A Malaysian Fan <span class="mono mute">— Mamak Sessions</span></figcaption></figure>
+<figcaption><span class="mono acc">02</span> Chris Evans Video Calls A Malaysian Fan <span class="mono mute">via Mamak Sessions</span></figcaption></figure>
 </div></section>
 '''
     s += contact_block() + foot('')
@@ -406,20 +406,20 @@ def ig_html(user):
     return f'<div class="ig-grid">{items}</div>'
 
 def build_fun():
-    s = head('Fun stuff — Azrin Hilmi', 'Piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
+    s = head('Fun stuff | Azrin Hilmi', 'Piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
     s += f'''
 <section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. Here’s where that ends up.</p></section>
 <section class="wrap">
 <div class="chan" id="piano">
-<div class="rv"><p class="mono mute">01 — Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
-<p>Cinematic piano — Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m. Constantly creating. Trust the process.</p>
+<div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
+<p>Cinematic piano. Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m. Constantly creating. Trust the process.</p>
 <div class="stats2 mono mute"><div><b>4.35K</b>Subscribers</div></div>
 <a class="btn solid" href="{YT1}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUgX8-X3Hy9neQsCcz_3EDEQ&rel=0" title="Latest piano uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <div class="vids rv">{vids_html(YT_PIANO)}</div>
 </div>
 <div class="chan" id="gaming">
-<div class="rv"><p class="mono mute">02 — Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
+<div class="rv"><p class="mono mute">02 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
 <p>GTA chaos, Resident Evil first-timers and short clips of things going wrong. “That was no accident. It was by design.”</p>
 <a class="btn solid" href="{YT2}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUAc9lAX4KEHYfmTqNOiOThw&rel=0" title="Latest gaming uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -441,7 +441,7 @@ def build_misc():
     write('CNAME', 'azrin.me\n')
     write('.nojekyll', '')
     write('assets/img/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#141414"/><text x="32" y="43" font-family="monospace" font-size="30" font-weight="700" text-anchor="middle" fill="#efede8">A<tspan fill="#ff4d1f">/</tspan></text></svg>')
-    write('404.html', head('Not found — Azrin Hilmi', 'Page not found', '/', '') + '<section class="phero"><h1>404</h1><p>This frame didn’t render. <a class="acc" href="/">Back home →</a></p></section>' + foot('/'))
+    write('404.html', head('Not found | Azrin Hilmi', 'Page not found', '/', '') + '<section class="phero"><h1>404</h1><p>This frame didn’t render. <a class="acc" href="/">Back home →</a></p></section>' + foot('/'))
     write('README.md', '# azrin.me\n\nPortfolio of Azrin Hilmi. Static site served by GitHub Pages.\n\nRebuild pages: `python3 build/build.py` (set `AZ_EMAIL`, `BEHOLD_1`, `BEHOLD_2` env vars to add an email and live Instagram feeds).\n')
 
 if __name__ == '__main__':
