@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Builds azrin.me static pages into /home/claude/site."""
-import os, html, json
+import os, html, json, hashlib
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 
 BEH = 'https://www.behance.net/azrinhilmi'
+_HERE = os.path.dirname(os.path.abspath(__file__))
+def _asset_hash():
+    h = hashlib.sha1()
+    for f in ('site.css', 'site.js'):
+        h.update(open(os.path.join(_HERE, '..', 'assets', f), 'rb').read())
+    return h.hexdigest()[:10]
+ASSET_V = _asset_hash()
 IG1 = 'https://www.instagram.com/theshadybeanie/'
 IG2 = 'https://www.instagram.com/azrinclips/'
 YT1 = 'https://www.youtube.com/@azrin'
@@ -146,10 +153,10 @@ PITCH_NOTE = 'Creative-approach visuals produced at UNIT9 / partner studios. The
 
 # Caps keep the site from getting overwhelming as projects are added:
 # home shows FEATURED (max HOME_CAP), the Work page shows WORK_CAP big cards, the rest become a compact list.
-HOME_CAP = 6
+HOME_CAP = 8
 WORK_CAP = 12
 ARCHIVE_PREVIEW = 10
-FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx']
+FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman']
 # Work page order: the first WORK_CAP get big cards. Projects not listed here follow in PROJECTS order.
 WORK_ORDER = ['dakar-2027', 'far-cry-6-twitch', 'lego-star-wars-ar', 'nike-member-days', 'despicable-me-4', 'ibm-watsonx',
               'hrb-x-nba', 'the-batman', 'personal-3d-motion', 'john-wick-caravaggio', 'pepsi-eafc', 'mountain-dew-penalty-shooter']
@@ -201,7 +208,7 @@ def head(title, desc, root, active, loader=False, og=None):
 <link rel="icon" href="{root}assets/img/favicon-64.png" type="image/png" sizes="64x64"><link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 {ld}
@@ -224,7 +231,7 @@ def foot(root):
 <nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{SPOT}" target="_blank" rel="noopener">Spotify</a><a href="{APPLE}" target="_blank" rel="noopener">Apple Music</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
 <span>Still not an engineer.</span></footer>
 <div class="lb" role="dialog" aria-label="Image viewer"></div>
-<script src="{root}assets/site.js" defer></script>
+<script src="{root}assets/site.js?v={ASSET_V}" defer></script>
 </body></html>'''
 
 def card(p, i, root, cls='', with_cat=False):
@@ -241,7 +248,7 @@ def write(path, s):
 # ---------- index ----------
 def build_index():
     by = {p['slug']: p for p in PROJECTS}
-    layout = ['w8', 'w4 tall', 'w4 tall', 'w8', 'w6', 'w6']
+    layout = ['w8', 'w4 tall', 'w4 tall', 'w8', 'w6', 'w6', 'w6', 'w6']
     feat = FEATURED[:HOME_CAP]
     cards = ''.join(card(by[s], i + 1, '', layout[i % len(layout)]) for i, s in enumerate(feat))
     marquee = ''.join(f'<span class="logo-item {t}"><img src="assets/logos/{f}.svg" alt="{E(a)}" loading="lazy"></span>' for f, a, t in CLIENTS) * 2
@@ -381,7 +388,7 @@ def build_about():
              'Two years freelancing as a VFX artist for Malaysian brands.',
              'Three years as a motion designer & editor at an award-winning global production company.',
              'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
-             'Releases music on Spotify and Apple Music. Twelve monthly listeners, on a good day.',
+             'Into sound and music. Mostly found on YouTube, playing piano.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']
     fl = ''.join(f'<li><span class="mono acc">{i+1:02d}</span><span>{E(f)}</span></li>' for i, f in enumerate(facts))
@@ -395,7 +402,7 @@ def build_about():
 <p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that put me on a video call with Chris Evans, Sebastian Stan and Anthony Mackie didn’t hurt either. It reminded me that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
 <p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
 <p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
-<p class="rv">I also produce music and do sound design, so a lot of my edits are scored and sound-designed by me too. My own releases go back to 2015, most recently the album <em>Elementary</em> (2025). You can find them on <a class="acc" href="{SPOT}" target="_blank" rel="noopener">Spotify</a> and <a class="acc" href="{APPLE}" target="_blank" rel="noopener">Apple Music</a>.</p>
+<p class="rv">I’m also a big sound and music nerd. Sound design is half of what makes motion feel right to me, and when I’m not working I’m usually at the piano. Most of that ends up on my <a class="acc" href="{YT1}" target="_blank" rel="noopener">YouTube</a>.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
 <p class="rv">Off the clock you’ll find me at the piano, in Vice City, or travelling with a controller clipped to my phone. Paris included.</p>
 <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><a class="btn solid" href="#contact"><span class="dot"></span>Work with me</a><a class="btn" href="index.html#reel">Watch the reel</a></div>
