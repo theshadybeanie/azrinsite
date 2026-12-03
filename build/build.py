@@ -212,8 +212,8 @@ YT_GAME = [('gg20VES3AKo', 'i’m still in key lento 🙏'), ('F8HFmNwClY0', 'yo
            ('ViGEs2Mptm0', 'always looking out for the bros 🙏💯'), ('I6EvUabe71o', 'i’m trying to be a better person 🙏'),
            ('vYid0-EtIZI', 'slow motion better than no motion 💯'), ('FH87NMviTFc', 'hate it when this happens')]
 IG_POSTS = {
-  'theshadybeanie': ['reel/Dan9dfCysFx', 'p/DTpXT6xkffZ', 'p/DdOnoLrkiBf', 'p/DdIZZY5n1HV', 'reel/DdJd_7Nyb2b', 'p/DdK-LyZEtak'],
-  'azrinclips': ['reel/DgXZUkdoj3w', 'reel/DgVTTvnBu4V', 'reel/DgSuZi2hWah', 'reel/DgP9E1MBlDM', 'reel/Df_HAL-CURP', 'reel/Df9f-FKDJBm'],
+  'theshadybeanie': ['reel/Dan9dfCysFx', 'p/DTpXT6xkffZ', 'p/DdOnoLrkiBf'],
+  'azrinclips': ['reel/DgXZUkdoj3w', 'reel/DgVTTvnBu4V', 'reel/DgSuZi2hWah'],
 }
 
 # Behance projects to leave off the site (matched by title)
@@ -284,8 +284,9 @@ def card(p, i, root, cls='', with_cat=False):
 
 def write(path, s):
     if path.endswith('.html'):
-        canon = '' if path == 'index.html' else path
-        s = s.replace('%%CANON%%', canon)
+        from cleanurls import clean_links, page_url  # clean URLs: about instead of about.html
+        s = clean_links(s)
+        s = s.replace('%%CANON%%', page_url(path))
         if path == '404.html':
             s = s.replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
         if path in ('index.html', 'about.html'):
@@ -552,7 +553,7 @@ def build_seo():
     pages = sorted(os.path.relpath(f, OUT) for f in glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'work', '*.html')))
     pages = [p for p in pages if p != '404.html']
     pri = {'index.html': '1.0', 'work.html': '0.9', 'about.html': '0.9', 'fun.html': '0.6'}
-    urls = ''.join(f'<url><loc>https://azrin.me/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod><priority>{pri.get(p, "0.7")}</priority></url>' for p in pages)
+    urls = ''.join(f'<url><loc>https://azrin.me/{"" if p == "index.html" else p[:-5]}</loc><lastmod>{today}</lastmod><priority>{pri.get(p, "0.7")}</priority></url>' for p in pages)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://azrin.me/sitemap.xml\n')
 
