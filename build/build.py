@@ -237,7 +237,7 @@ def head(title, desc, root, active, loader=False, og=None):
         return f'<span class="lbl-d">{n}</span><span class="lbl-m">{m}</span>' if m else n
     navs = ''.join(f'<a href="{root}{h}"{" class=on" if n == active else ""}><sup>{i+1:02d}</sup>{lbl(n)}</a>' for i, (n, h) in enumerate(NAV))
     og = og or root + 'assets/img/og.jpg'
-    ld = '''<div class="loader" aria-hidden="true"><div class="row mono"><span>Loading assets</span><span>Azrin Hilmi / Portfolio</span></div><div class="count">000</div><div class="bar"><i></i></div><div class="row mono mute"><span>Kuala Lumpur, MY</span><span>Motion · 3D · VFX</span></div></div>''' if loader else ''
+    ld = '''<div class="loader" aria-hidden="true"><div class="row mono"><span>Loading assets</span><span>Azrin Hilmi / Portfolio</span></div><div class="count">000</div><div class="bar"><i></i></div><div class="row mono mute"><span>Kuala Lumpur, Malaysia</span><span>Motion · 3D · VFX</span></div></div>''' if loader else ''
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -312,7 +312,7 @@ def build_index():
     s += f'''
 <section class="hero">
 <video class="loop" muted loop playsinline autoplay preload="auto" poster="assets/media/hero.jpg" src="assets/media/hero.mp4"></video>
-<div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Kuala Lumpur, MY</span></div>
+<div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Kuala Lumpur, Malaysia</span></div>
 <h1>I make <span class="scr" data-scramble>brands, games</span> and campaigns <span class="scr" data-scramble>move.</span></h1>
 <div class="hero-foot"><p>Motion, 3D, VFX and sound for global brands. From AR filters and fake out-of-home films to interactive game worlds streamed live on Twitch.</p>
 <a class="btn solid" href="#reel"><span class="dot"></span>Watch showreel</a></div>
