@@ -10,6 +10,8 @@ IG2 = 'https://www.instagram.com/azrinclips/'
 YT1 = 'https://www.youtube.com/@azrin'
 YT2 = 'https://www.youtube.com/@theshadybeanie'
 ART = 'https://www.artstation.com/azrinhilmi'
+SPOT = 'https://open.spotify.com/artist/5kXXfUbkkZ1rOuRJvo94XW'
+APPLE = 'https://music.apple.com/artist/azrin-hilmi/1237812102'
 REEL = 'ihfukjl8ANg'
 EMAIL = os.environ.get('AZ_EMAIL', 'theshadybeanie@gmail.com')
 BEHOLD = {'theshadybeanie': os.environ.get('BEHOLD_1', ''), 'azrinclips': os.environ.get('BEHOLD_2', '')}
@@ -103,11 +105,6 @@ PROJECTS = [
        cover=D.format(19), lede='Pre-purchase a film ticket, receive an NFT ticket and unlock a microsite to generate your own bespoke assassin avatar.',
        body=['Fans share their assassin on social and unlock exclusive clips, turning a ticket purchase into a collectible piece of the John Wick world.'],
        gallery=[deck(19), deck(20)]),
-  dict(slug='tiger-beer', title='Tiger Beer', sub='3D effect visual trick on a truck billboard',
-       client='Tiger Beer', year='2021', role='3D · Anamorphic', cat='pitch', tag='3D / Anamorphic',
-       cover=D.format(21), lede='Bringing the anamorphic billboard trick to a moving truck: the bottle and the tiger appear to burst out of the screen.',
-       body=['White framing lines define the screen plane and split background, midground and foreground; combined with depth-of-field blur, the brain reads the CG as popping out into the street.'],
-       gallery=[deck(21), deck(22)]),
   dict(slug='7up-india', title='7UP India', sub='Super Refresher',
        client='PepsiCo × 7UP', year='2022', role='AR · Motion', cat='pitch', tag='AR',
        cover=D.format(17), lede='Scan a 7UP bottle to unlock the Anirudh party AR face filter. A refresh for your look, set to Anirudh’s music.',
@@ -212,7 +209,7 @@ def contact_block():
 def foot(root):
     return f'''</main>
 <footer class="ftr mono mute"><span>© <span data-year>2026</span> Azrin Hilmi, Kuala Lumpur</span>
-<nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
+<nav><a href="{BEH}" target="_blank" rel="noopener">Behance</a><a href="{ART}" target="_blank" rel="noopener">ArtStation</a><a href="{IG1}" target="_blank" rel="noopener">Instagram</a><a href="{SPOT}" target="_blank" rel="noopener">Spotify</a><a href="{APPLE}" target="_blank" rel="noopener">Apple Music</a><a href="{YT1}" target="_blank" rel="noopener">YouTube</a></nav>
 <span>Still not an engineer.</span></footer>
 <div class="lb" role="dialog" aria-label="Image viewer"></div>
 <script src="{root}assets/site.js" defer></script>
@@ -240,22 +237,23 @@ def build_index():
                 ('VFX & Compositing', 'FOOH, anamorphic billboards, CG integration and clean-up that holds up on a phone screen and a billboard.'),
                 ('AR & Interactive', 'Face filters, portals and Web AR moments designed for scanning, playing and sharing.'),
                 ('Pitch Visuals', 'Creative-approach decks, key visuals and moving mock-ups that help ideas win the room.'),
+                ('Music & Sound Design', 'Original music, sound design and mixes that are built for the cut: every whoosh, hit and riser lands on the frame it should.'),
                 ('Editing', 'Showreels, case-study films and edits with rhythm, cut by someone who also makes music.')]
     svc = ''.join(f'<li><span class="idx">{i+1:02d}</span><div><h4>{a}</h4><p>{b}</p></div></li>' for i, (a, b) in enumerate(services))
-    tools = ['After Effects', 'Premiere Pro', 'Photoshop', 'Blender', 'Unreal Engine', 'DaVinci Resolve']
-    plats = ['Social', 'AR / Web', 'Experiential', 'Broadcast & OOH', 'Gaming & Streaming', 'Pitch']
+    tools = ['After Effects', 'Premiere Pro', 'Photoshop', 'Blender', 'Unreal Engine', 'DaVinci Resolve', 'Music production', 'Sound design', 'Mixing']
+    plats = ['Social', 'AR / Web', 'Experiential', 'Broadcast & OOH', 'Gaming & Streaming', 'Pitch', 'Music releases']
     tl = [('2019', 'Graduated, B.Eng. Petroleum Engineering', 'Didn’t become an engineer'),
           ('2019 to 2021', 'Freelance VFX artist', 'Malaysian brands & clients'),
           ('2021 to 2024', 'Motion designer / video editor', 'UNIT9, global production company'),
           ('Now', 'Motion designer', 'Customlytics, app marketing agency, Berlin')]
     tlh = ''.join(f'<li><span class="mono acc">{a}</span><h4>{b}</h4><span class="mono mute">{c}</span></li>' for a, b, c in tl)
-    s = head('Azrin Hilmi | Motion Designer, 3D & VFX Artist', 'Portfolio of Azrin Hilmi, a motion designer and 3D/VFX artist in Kuala Lumpur creating campaign visuals for LEGO, Nike, Ubisoft, Twitch, Universal and more.', '', 'Home', loader=True)
+    s = head('Azrin Hilmi | Motion Designer, 3D & VFX Artist, Sound Designer', 'Portfolio of Azrin Hilmi, a motion designer, 3D/VFX artist, music producer and sound designer in Kuala Lumpur creating campaign visuals for LEGO, Nike, Ubisoft, Twitch, Universal and more.', '', 'Home', loader=True)
     s += f'''
 <section class="hero">
 <video class="loop" muted loop playsinline autoplay preload="auto" poster="assets/media/hero.jpg" src="assets/media/hero.mp4"></video>
-<div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Kuala Lumpur, MY</span></div>
+<div class="eyebrow mono"><span class="acc">●</span><span>Motion Designer</span><span class="mute">/</span><span>3D &amp; VFX Artist</span><span class="mute">/</span><span>Music &amp; Sound Design</span><span class="mute">/</span><span>Kuala Lumpur, MY</span></div>
 <h1>I make <span class="scr" data-scramble>brands, games</span> and campaigns <span class="scr" data-scramble>move.</span></h1>
-<div class="hero-foot"><p>Motion, 3D and VFX for global brands. From AR filters and fake out-of-home films to interactive game worlds streamed live on Twitch.</p>
+<div class="hero-foot"><p>Motion, 3D, VFX and sound for global brands. From AR filters and fake out-of-home films to interactive game worlds streamed live on Twitch.</p>
 <a class="btn solid" href="#reel"><span class="dot"></span>Watch showreel</a></div>
 <span class="scroll-cue mono mute">Scroll ↓</span>
 </section>
@@ -267,7 +265,7 @@ def build_index():
 
 <section class="sec intro">
 <div class="intro-grid"><span class="idx rv">( 01 ) Intro</span>
-<p class="big rv">A petroleum engineer who never became one. <em>Instead I spent the last seven years turning big ideas into motion, 3D and VFX that people stop scrolling for.</em></p></div>
+<p class="big rv">A petroleum engineer who never became one. <em>Instead I spent the last seven years turning big ideas into motion, 3D, VFX and sound that people stop scrolling for.</em></p></div>
 <div class="stats">
 <div class="stat rv"><div class="n">7<sup>+</sup></div><div class="l mono mute">Years in motion &amp; VFX</div></div>
 <div class="stat rv"><div class="n">20<sup>+</sup></div><div class="l mono mute">Global brands</div></div>
@@ -297,8 +295,9 @@ def build_index():
 <section class="sec" style="padding-top:0">
 <div class="sec-head rv"><h2>Off the clock</h2><a class="btn" href="fun.html">Fun stuff <span class="arrow">↗</span></a></div>
 <div class="grid">
-<a class="card w6 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano: @azrin</h3><span class="tag mono mute">4.3K subs</span></div></a>
-<a class="card w6 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming: @theshadybeanie</h3><span class="tag mono mute">GTA · RE · more</span></div></a>
+<a class="card w4 rv" href="fun.html#music"><div class="media"><img loading="lazy" src="assets/img/elementary.jpg" alt="Elementary album cover"></div><div class="meta"><h3><span class="no">♫</span>Music</h3><span class="tag mono mute">Spotify · Apple Music</span></div></a>
+<a class="card w4 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano</h3><span class="tag mono mute">@azrin · 4.3K subs</span></div></a>
+<a class="card w4 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming</h3><span class="tag mono mute">@theshadybeanie</span></div></a>
 </div></section>
 '''
     s += contact_block() + foot('')
@@ -363,11 +362,11 @@ def build_about():
              'Two years freelancing as a VFX artist for Malaysian brands.',
              'Three years as a motion designer & editor at an award-winning global production company.',
              'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
-             'Makes music occasionally. About five listeners, on a good day.',
+             'Releases music on Spotify and Apple Music. Twelve monthly listeners, on a good day.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']
     fl = ''.join(f'<li><span class="mono acc">{i+1:02d}</span><span>{E(f)}</span></li>' for i, f in enumerate(facts))
-    s = head('About | Azrin Hilmi', 'About Azrin Hilmi, motion designer, 3D and VFX artist from Kuala Lumpur.', '', 'About')
+    s = head('About | Azrin Hilmi', 'About Azrin Hilmi, motion designer, 3D and VFX artist, music producer and sound designer from Kuala Lumpur.', '', 'About')
     s += f'''
 <section class="phero"><h1>Who’s<br>this guy?</h1></section>
 <section class="wrap" style="padding-bottom:clamp(80px,10vw,140px)"><div class="about-grid">
@@ -377,6 +376,7 @@ def build_about():
 <p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that put me on a video call with Chris Evans, Sebastian Stan and Anthony Mackie didn’t hurt either. It reminded me that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
 <p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
 <p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
+<p class="rv">I also produce music and do sound design, so a lot of my edits are scored and sound-designed by me too. My own releases go back to 2015, most recently the album <em>Elementary</em> (2025). You can find them on <a class="acc" href="{SPOT}" target="_blank" rel="noopener">Spotify</a> and <a class="acc" href="{APPLE}" target="_blank" rel="noopener">Apple Music</a>.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
 <p class="rv">Off the clock you’ll find me at the piano, in Vice City, or travelling with a controller clipped to my phone. Paris included.</p>
 <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><a class="btn solid" href="#contact"><span class="dot"></span>Work with me</a><a class="btn" href="index.html#reel">Watch the reel</a></div>
@@ -406,12 +406,19 @@ def ig_html(user):
     return f'<div class="ig-grid">{items}</div>'
 
 def build_fun():
-    s = head('Fun stuff | Azrin Hilmi', 'Piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
+    s = head('Fun stuff | Azrin Hilmi', 'Music, piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
     s += f'''
-<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. Here’s where that ends up.</p></section>
+<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m making music, at the piano or in a game. Here’s where that ends up.</p></section>
 <section class="wrap">
+<div class="chan" id="music">
+<div class="rv"><p class="mono mute">01 / Music</p><h3>Azrin Hilmi<br><span class="handle">on repeat</span></h3>
+<p>Producer, songwriter and the guy who also does the sound on his own edits. Releases since 2015, most recently the album <em>Elementary</em> (2025).</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="{SPOT}" target="_blank" rel="noopener"><span class="dot"></span>Spotify</a><a class="btn" href="{APPLE}" target="_blank" rel="noopener">Apple Music <span class="arrow">↗</span></a></div></div>
+<div class="rv music-embeds"><iframe loading="lazy" src="https://open.spotify.com/embed/artist/5kXXfUbkkZ1rOuRJvo94XW?theme=0" title="Azrin Hilmi on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<iframe loading="lazy" src="https://embed.music.apple.com/us/album/elementary/1809824569" title="Elementary on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe></div>
+</div>
 <div class="chan" id="piano">
-<div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
+<div class="rv"><p class="mono mute">02 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
 <p>Cinematic piano. Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m. Constantly creating. Trust the process.</p>
 <div class="stats2 mono mute"><div><b>4.35K</b>Subscribers</div></div>
 <a class="btn solid" href="{YT1}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
@@ -419,7 +426,7 @@ def build_fun():
 <div class="vids rv">{vids_html(YT_PIANO)}</div>
 </div>
 <div class="chan" id="gaming">
-<div class="rv"><p class="mono mute">02 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
+<div class="rv"><p class="mono mute">03 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
 <p>GTA chaos, Resident Evil first-timers and short clips of things going wrong. “That was no accident. It was by design.”</p>
 <a class="btn solid" href="{YT2}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUAc9lAX4KEHYfmTqNOiOThw&rel=0" title="Latest gaming uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
