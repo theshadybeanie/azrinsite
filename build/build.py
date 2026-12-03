@@ -189,14 +189,14 @@ def head(title, desc, root, active, loader=False, og=None):
 <meta name="theme-color" content="#141414">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="https://azrin.me/assets/img/og.jpg"><meta property="og:url" content="https://azrin.me/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/img/favicon-64.png" type="image/png" sizes="64x64"><link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 {ld}
-<header class="hdr"><a class="logo" href="{root}index.html" aria-label="Azrin Hilmi, home"><b>A<em>*/*</em>H</b><span>Azrin Hilmi</span></a>
+<header class="hdr"><a class="logo" href="{root}index.html" aria-label="Azrin Hilmi, home"><span class="mk" aria-hidden="true"><i>AH</i><i>AH</i><b>AH</b></span><span class="wm">AZRIN HILMI</span></a>
 <nav class="nav" aria-label="Primary">{navs}</nav><button class="menu-btn" aria-label="Toggle menu">Menu</button></header>
 <main id="main">'''
 
@@ -440,7 +440,7 @@ def build_fun():
 def build_misc():
     write('CNAME', 'azrin.me\n')
     write('.nojekyll', '')
-    write('assets/img/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#141414"/><text x="32" y="43" font-family="monospace" font-size="30" font-weight="700" text-anchor="middle" fill="#efede8">A<tspan fill="#ff4d1f">/</tspan></text></svg>')
+    write('assets/img/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141414"/><g font-family="Inter Tight, Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="-1.6"><text x="9" y="41" fill="#ff4d1f" fill-opacity=".25">AH</text><text x="12.5" y="41" fill="#ff4d1f" fill-opacity=".5">AH</text><text x="16" y="41" fill="#efede8">AH</text></g></svg>')
     write('404.html', head('Not found | Azrin Hilmi', 'Page not found', '/', '') + '<section class="phero"><h1>404</h1><p>This frame didn’t render. <a class="acc" href="/">Back home →</a></p></section>' + foot('/'))
     write('README.md', '# azrin.me\n\nPortfolio of Azrin Hilmi. Static site served by GitHub Pages.\n\nRebuild pages: `python3 build/build.py` (set `AZ_EMAIL`, `BEHOLD_1`, `BEHOLD_2` env vars to add an email and live Instagram feeds).\n')
 
