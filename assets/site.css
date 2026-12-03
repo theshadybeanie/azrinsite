@@ -349,3 +349,6 @@ body.menu-open .hdr{top:0}
 /* footer easter egg */
 .ftr a.egg{color:var(--acc);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .3s}
 .ftr a.egg:hover{color:var(--acc);text-decoration-color:currentColor}
+/* skill / platform bubbles: hover */
+.tags span{transition:color .25s,border-color .25s,background-color .25s,transform .25s var(--ease);cursor:default}
+.tags span:hover{color:var(--acc);border-color:var(--acc);background:rgba(255,77,31,.08);transform:translateY(-2px)}
