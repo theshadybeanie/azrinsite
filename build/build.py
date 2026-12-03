@@ -31,6 +31,10 @@ def vid(name):  # name of a converted gif clip
     return {'type': 'video', 'src': M + name + '.mp4', 'poster': M + name + '.jpg'}
 def img(path, half=False):
     return {'type': 'img', 'src': path, 'half': half}
+def hl(name, time, cap, vert=False, half=False):  # a highlight clip of Azrin's part, with its timestamp in the original
+    return {'type': 'video', 'src': M + name + '.mp4', 'poster': M + name + '.jpg', 'time': time, 'cap': cap, 'vert': vert, 'half': half}
+def film(name, cap='', vert=False, half=False):
+    return {'type': 'film', 'src': f'assets/video/{name}.mp4', 'poster': f'assets/video/{name}.jpg', 'time': 'Full film', 'cap': cap, 'vert': vert, 'half': half}
 def deck(n, half=False):
     return img(D.format(n), half)
 def embed(ccv):  # self-hosted copy of the Behance (Adobe CCV) film
@@ -84,6 +88,30 @@ PROJECTS = [
                 img(W + 'nk_8d2ce2183381457.653f5649a9993.jpg', True), img(W + 'nk_ba6e5b183381457.653f5649ab222.jpg', True),
                 img(W + 'nk_774b99183381457.653f5649abe8e.jpg', True), img(W + 'nk_9bed24183381457.653f5649aa4df.jpg', True),
                 img(W + 'nk_d6a905183381457.653f5e96a2d51.jpg'), img(W + 'nk_5b5f6e183381457.692da607310e5.jpg')]),
+  dict(slug='mitsubishi-xpander', title='Mitsubishi XPANDER', sub='Walkaround film with hologram VFX',
+       client='Mitsubishi Motors Malaysia', year='', role='3D · Hologram VFX', cat='client', tag='VFX / Automotive',
+       cover=W + 'xpander_cover.jpg', hover=M + 'xp_scan.mp4',
+       lede='A Mandarin-language walkaround for the new XPANDER, shot in a dark studio ringed with light tubes. The car gets scanned, highlighted and unpacked as a hologram.',
+       body=['My part was the hologram work: the scan that sweeps over the whole car at the start, the glowing highlight on the door as the host walks through keyless entry, and the cargo hologram that fills the 837L boot with luggage, a bike and lifestyle gear.'],
+       gallery=[hl('xp_scan', '0:04 to 0:08', 'Hologram scan over the car'), hl('xp_cargo', '3:03 to 3:18', 'Storage items hologram in the boot'),
+                hl('xp_door', '1:32 to 1:33', 'Door highlight', half=True), img(W + 'xpander_cargo.jpg', True),
+                film('xpander-film')]),
+  dict(slug='mitsubishi-xforce', title='Mitsubishi XFORCE', sub='Family walkaround for social, with light VFX',
+       client='Mitsubishi Motors', year='', role='VFX · Light trails', cat='client', tag='VFX / Social',
+       cover=W + 'xforce_cover.jpg', hover=M + 'xf_neon.mp4',
+       lede='A playful vertical walkaround where a family shows off the XFORCE, from its T-shape LED lights to how it holds the road.',
+       body=['I added the neon trace that draws along the T-shape LED headlight and rear light, and the glowing trail that follows the car down the road to show off its traction and stability.'],
+       gallery=[hl('xf_neon', '0:32 to 0:37', 'Neon trace on the T-shape LED lights', vert=True, half=True),
+                hl('xf_trail', '2:51 to 2:54', 'Trail effect on the road', vert=True, half=True),
+                film('xforce-film', vert=True)]),
+  dict(slug='samsung-galaxy-race-day', title='Samsung Galaxy', sub='Race Day Crew at Sepang',
+       client='Samsung', year='', role='VFX · Seamless transitions', cat='client', tag='VFX / Social',
+       cover=W + 'samsung_cover.jpg', hover=M + 'sam_trans1.mp4',
+       lede='A vertical race-day film around Sepang International Circuit, where a crew uses their Galaxy phones to find each other in the crowd.',
+       body=['I built the seamless transitions that carry the story from one scene to the next without a visible cut, so the film plays like one continuous ride.'],
+       gallery=[hl('sam_trans1', '0:10 to 0:13', 'Seamless transition', vert=True, half=True),
+                hl('sam_trans2', '0:46 to 0:50', 'Seamless transition', vert=True, half=True),
+                film('samsung-film', vert=True)]),
   dict(slug='despicable-me-4', title='Despicable Me 4', sub='Fake out-of-home social campaign',
        client='Universal Pictures', year='2024', role='3D · VFX · Compositing', cat='pitch', tag='FOOH / VFX',
        cover=D.format(11), lede='A series of fake out-of-home (FOOH) social films that let the Minions loose on the streets of London, each built around a hook designed to stop the scroll.',
@@ -158,10 +186,12 @@ WORK_CAP = 12
 ARCHIVE_PREVIEW = 10
 FEATURED = ['dakar-2027', 'lego-star-wars-ar', 'nike-member-days', 'far-cry-6-twitch', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman']
 # Work page order: the first WORK_CAP get big cards. Projects not listed here follow in PROJECTS order.
-WORK_ORDER = ['dakar-2027', 'far-cry-6-twitch', 'lego-star-wars-ar', 'nike-member-days', 'despicable-me-4', 'ibm-watsonx',
-              'hrb-x-nba', 'the-batman', 'personal-3d-motion', 'john-wick-caravaggio', 'pepsi-eafc', 'mountain-dew-penalty-shooter']
+WORK_ORDER = ['dakar-2027', 'far-cry-6-twitch', 'lego-star-wars-ar', 'nike-member-days', 'mitsubishi-xpander', 'mitsubishi-xforce',
+              'samsung-galaxy-race-day', 'despicable-me-4', 'ibm-watsonx', 'hrb-x-nba', 'the-batman', 'personal-3d-motion',
+              'john-wick-caravaggio', 'pepsi-eafc', 'mountain-dew-penalty-shooter']
 # (file, alt, treatment): 'mono' = white silhouette, 'gray' = greyscale keeps inner detail; colour on hover
-CLIENTS = [('deutschetelekom', 'Deutsche Telekom', 'mono'), ('deutschebahn', 'Deutsche Bahn', 'mono'), ('lego', 'LEGO', 'gray'),
+CLIENTS = [('deutschetelekom', 'Deutsche Telekom', 'mono'), ('deutschebahn', 'Deutsche Bahn', 'mono'), ('samsung', 'Samsung', 'mono wide'),
+           ('mitsubishi', 'Mitsubishi Motors', 'mono'), ('petronas', 'Petronas', 'mono'), ('astro', 'Astro', 'mono'), ('lego', 'LEGO', 'gray'),
            ('nike', 'Nike', 'mono'), ('ubisoft', 'Ubisoft', 'mono'), ('twitch', 'Twitch', 'mono'), ('universal', 'Universal Pictures', 'mono'),
            ('ibm', 'IBM', 'mono'), ('warnerbros', 'Warner Bros.', 'inv'), ('pepsi', 'Pepsi', 'gray'), ('mountaindew', 'Mountain Dew', 'gray'),
            ('unitedairlines', 'United Airlines', 'mono'), ('apple', 'Apple', 'mono'), ('beats', 'Beats', 'mono'), ('vans', 'Vans', 'gray'),
@@ -357,10 +387,12 @@ def build_work():
 
 # ---------- project pages ----------
 def gal_item(g):
+    cls = ' '.join(c for c in ['half' if g.get('half') else '', 'vert' if g.get('vert') else ''] if c)
+    cap = f'<figcaption><span class="mono acc">{E(g["time"])}</span> {E(g["cap"])}</figcaption>' if g.get('cap') else ''
     if g['type'] == 'video':
-        return f'<div><video class="loop" muted loop playsinline preload="none" poster="../{g["poster"]}" data-src="../{g["src"]}"></video></div>'
+        return f'<figure class="{cls}"><video class="loop" muted loop playsinline preload="none" poster="../{g["poster"]}" data-src="../{g["src"]}"></video>{cap}</figure>'
     if g['type'] == 'film':
-        return f'<div class="film"><video controls playsinline preload="none" poster="../{g["poster"]}" src="../{g["src"]}"></video></div>'
+        return f'<figure class="film {cls}"><video controls playsinline preload="none" poster="../{g["poster"]}" src="../{g["src"]}"></video>{cap}</figure>'
     if g['type'] == 'embed':
         return f'<div class="embed"><iframe loading="lazy" src="{g["src"]}" allow="autoplay; fullscreen" allowfullscreen title="Project video"></iframe></div>'
     return f'<div class="{"half" if g.get("half") else ""}"><img loading="lazy" src="../{g["src"]}" alt=""></div>'
@@ -375,7 +407,7 @@ def build_projects():
         s = head(f'{p["title"]} | Azrin Hilmi', p['lede'], '../', 'Work')
         s += f'''
 <section class="phero"><p class="mono mute" style="margin:0 0 20px">( {i+1:02d} ) {E(p["tag"])}</p><h1>{E(p["title"])}</h1><p>{E(p["sub"])}</p></section>
-<div class="proj-meta mono mute"><div>Client<b>{E(p["client"])}</b></div><div>Year<b>{E(p["year"])}</b></div><div>Role<b>{E(p["role"])}</b></div><div>Type<b>{ {"client":"Client work","pitch":"Creative approach","personal":"Personal"}[p["cat"]] }</b></div></div>
+<div class="proj-meta mono mute"><div>Client<b>{E(p["client"])}</b></div>{f'<div>Year<b>{E(p["year"])}</b></div>' if p.get("year") else ''}<div>Role<b>{E(p["role"])}</b></div><div>Type<b>{ {"client":"Client work","pitch":"Creative approach","personal":"Personal"}[p["cat"]] }</b></div></div>
 <section class="proj-body"><p class="lede rv">{E(p["lede"])}</p><div class="txt rv">{body}{note}{link}</div></section>
 <section class="gallery">{gal}</section>
 <a class="next" href="{nxt["slug"]}.html"><p class="mono mute">Next project →</p><h3>{E(nxt["title"])}</h3></a>
