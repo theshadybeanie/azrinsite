@@ -354,3 +354,6 @@ body.menu-open .hdr{top:0}
 .tags span:hover{color:var(--acc);border-color:var(--acc);background:rgba(255,77,31,.08);transform:translateY(-2px)}
 /* footer easter egg: always underlined */
 .ftr a.egg,.ftr a.egg:hover{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:4px}
+/* About: fun note */
+.about-copy p.fun-note{border:1px dashed var(--line2);border-radius:6px;padding:16px 18px;font-size:clamp(16px,1.3vw,18px);color:#d6d3cd;display:flex;flex-direction:column;gap:8px;max-width:52ch}
+.about-copy p.fun-note .mono{font-size:11px;letter-spacing:.08em}
