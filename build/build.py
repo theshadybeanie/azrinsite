@@ -322,7 +322,7 @@ def build_index():
 <div class="grid">
 <a class="card w4 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano</h3><span class="tag mono mute">@azrin · 4.3K subs</span></div></a>
 <a class="card w4 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming</h3><span class="tag mono mute">@theshadybeanie</span></div></a>
-<a class="card w4 rv" href="fun.html#music"><div class="media"><img loading="lazy" src="assets/img/elementary.jpg" alt="Elementary album cover"></div><div class="meta"><h3><span class="no">♫</span>Music</h3><span class="tag mono mute">Spotify · Apple Music</span></div></a>
+<a class="card w4 rv" href="fun.html#music"><div class="media"><img loading="lazy" src="assets/img/elementary.jpg" alt="Elementary album cover"></div><div class="meta"><h3><span class="no">♫</span>Side Quests</h3><span class="tag mono mute">Spotify · Apple Music</span></div></a>
 </div></section>
 '''
     s += contact_block() + foot('')
