@@ -118,6 +118,23 @@
     if(open) a.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));
   }));
 
+  // count-up on the home stats: starts when the row scrolls into view, ends on the real number
+  const cnts=$$('.cnt[data-to]');
+  if(cnts.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const run=el=>{
+      const to=parseFloat(el.dataset.to), dec=(el.dataset.to.split('.')[1]||'').length, dur=1600, t0=performance.now();
+      const step=now=>{
+        const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,4);
+        el.textContent=(to*e).toFixed(dec);
+        if(k<1) requestAnimationFrame(step); else el.textContent=el.dataset.to;
+      };
+      requestAnimationFrame(step);
+    };
+    cnts.forEach(el=>el.textContent=(0).toFixed((el.dataset.to.split('.')[1]||'').length));
+    const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);cio.unobserve(e.target)}}),{threshold:.6});
+    cnts.forEach(el=>cio.observe(el));
+  }
+
   // year
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
 })();

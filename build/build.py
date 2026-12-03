@@ -324,10 +324,10 @@ def build_index():
 <div class="intro-grid"><span class="idx rv">( 01 ) Intro</span>
 <p class="big rv">A petroleum engineer who never became one. <em>Instead I spent the last seven years turning big ideas into motion, 3D, VFX and sound that people stop scrolling for.</em></p></div>
 <div class="stats">
-<div class="stat rv"><div class="n">7<sup>+</sup></div><div class="l mono mute">Years in motion &amp; VFX</div></div>
-<div class="stat rv"><div class="n">20<sup>+</sup></div><div class="l mono mute">Global brands</div></div>
-<div class="stat rv"><div class="n">60<sup>+</sup></div><div class="l mono mute">Personal projects</div></div>
-<div class="stat rv"><div class="n">4.3<sup>K</sup></div><div class="l mono mute">YouTube subscribers</div></div>
+<div class="stat rv"><div class="n"><span class="cnt" data-to="7">7</span><sup>+</sup></div><div class="l mono mute">Years in motion &amp; VFX</div></div>
+<div class="stat rv"><div class="n"><span class="cnt" data-to="20">20</span><sup>+</sup></div><div class="l mono mute">Global brands</div></div>
+<div class="stat rv"><div class="n"><span class="cnt" data-to="60">60</span><sup>+</sup></div><div class="l mono mute">Personal projects</div></div>
+<div class="stat rv"><div class="n"><span class="cnt" data-to="4.3">4.3</span><sup>K</sup></div><div class="l mono mute">YouTube subscribers</div></div>
 </div></section>
 
 <section class="sec" id="work" style="padding-top:0">
