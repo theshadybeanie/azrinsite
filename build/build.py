@@ -42,16 +42,20 @@ def embed(ccv):  # self-hosted copy of the Behance (Adobe CCV) film
 
 PROJECTS = [
   dict(slug='dakar-2027', title='Dakar 2027', sub='Challenge the Impossible. A fully AI cinematic concept film',
-       client='Dakar Rally (opening-ceremony pitch)', year='2026', role='AI film · Direction · Edit', cat='personal', tag='AI Film / Seedance',
+       client='Dakar 2027 opening-ceremony pitch', year='2026', role='AI film · Direction · Edit · Music', cat='client', tag='AI Film / Seedance',
        cover=W + 'dakar_40.jpg', hover=M + 'dakar_loop.mp4',
        lede='What if the Dakar opening began the way every great driver started, by imagining a machine doing something it shouldn’t be able to do?',
        body=['A 72-second cinematic concept film for a Dakar 2027 opening-ceremony proposal, built around the platform “Challenge the Impossible”: imagine it, build it, push it, unleash it.',
              'Kids in a Saudi classroom build an impossible dune out of books, cardboard and sand. Their toy Dakar buggy launches off the ramp and, through a match cut, becomes the real machine. Bike, car and truck join in, tearing across the desert into a live feat in front of the crowd.',
-             'Every shot was generated with Seedance and then directed, sequenced and cut by me, from the first prompt to the final edit.'],
+             'Every shot was generated with Seedance and then directed, sequenced and cut by me, from the first prompt to the final edit. I worked on the music too.'],
        gallery=[{'type': 'film', 'src': 'assets/video/dakar-film.mp4', 'poster': 'assets/video/dakar-film.jpg'},
                 img(W + 'dakar_8.jpg', True), img(W + 'dakar_12.jpg', True), img(W + 'dakar_24.jpg'),
                 img(W + 'dakar_28.jpg', True), img(W + 'dakar_36.jpg', True), vid('dakar_loop'),
-                img(W + 'dakar_48.jpg', True), img(W + 'dakar_52.jpg', True), img(W + 'dakar_56.jpg'), img(W + 'dakar_64.jpg')]),
+                img(W + 'dakar_48.jpg', True), img(W + 'dakar_52.jpg', True), img(W + 'dakar_56.jpg'), img(W + 'dakar_64.jpg')],
+       funfact=dict(title='Fun fact: that kid is me.',
+                    text='The other kids in the film are AI. This one is me. I took 23-year-old photos of myself from 2004 and brought that kid to life as a cameo in a film made for 2027. Blink and you miss him at 0:29.',
+                    items=[('img', 'assets/img/azrin-2004-a.jpg', '2004'), ('img', 'assets/img/azrin-2004-b.jpg', '2004'),
+                           ('vid', M + 'dakar_cameo', '0:29 in the film, 2027')])),
   dict(slug='far-cry-6-twitch', title='Far Cry 6 × Twitch', sub='The Lion’s Den, an interactive escape room',
        client='Ubisoft × Twitch', year='2023', role='3D · Motion · UI animation', cat='client', tag='3D / Interactive',
        cover=W + 'fc_cover.jpg', hover=M + 'fc_g1.mp4',
@@ -399,6 +403,17 @@ def gal_item(g):
         return f'<div class="embed"><iframe loading="lazy" src="{g["src"]}" allow="autoplay; fullscreen" allowfullscreen title="Project video"></iframe></div>'
     return f'<div class="{"half" if g.get("half") else ""}"><img loading="lazy" src="../{g["src"]}" alt=""></div>'
 
+def funfact_html(p):
+    ff = p.get('funfact')
+    if not ff:
+        return ''
+    cells = ''
+    for kind, src, cap in ff['items']:
+        media = (f'<img loading="lazy" src="../{src}" alt="Azrin as a kid, {E(cap)}">' if kind == 'img'
+                 else f'<video class="loop" muted loop playsinline preload="none" poster="../{src}.jpg" data-src="../{src}.mp4" aria-label="Azrin’s AI cameo in the film"></video>')
+        cells += f'<figure class="rv">{media}<figcaption class="mono">{E(cap)}</figcaption></figure>'
+    return f'<section class="funfact"><div class="ff-copy rv"><p class="mono acc">Easter egg</p><h3>{E(ff["title"])}</h3><p>{E(ff["text"])}</p></div><div class="ff-grid">{cells}</div></section>'
+
 def build_projects():
     for i, p in enumerate(PROJECTS):
         nxt = PROJECTS[(i + 1) % len(PROJECTS)]
@@ -412,6 +427,7 @@ def build_projects():
 <div class="proj-meta mono mute"><div>Client<b>{E(p["client"])}</b></div>{f'<div>Year<b>{E(p["year"])}</b></div>' if p.get("year") else ''}<div>Role<b>{E(p["role"])}</b></div><div>Type<b>{ {"client":"Client work","pitch":"Creative approach","personal":"Personal"}[p["cat"]] }</b></div></div>
 <section class="proj-body"><p class="lede rv">{E(p["lede"])}</p><div class="txt rv">{body}{note}{link}</div></section>
 <section class="gallery">{gal}</section>
+{funfact_html(p)}
 <a class="next" href="{nxt["slug"]}.html"><p class="mono mute">Next project →</p><h3>{E(nxt["title"])}</h3></a>
 '''
         if p['slug'] == 'personal-3d-motion':
@@ -427,6 +443,7 @@ def build_about():
              'Two years freelancing as a VFX artist for Malaysian brands.',
              'Three years as a motion designer & editor at an award-winning global production company.',
              'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
+             'Cast his 2004 self as one of the kids in the Dakar 2027 film. The rest of the kids are AI.',
              'Into sound and music. Mostly found on YouTube, playing piano.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']

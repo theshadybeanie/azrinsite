@@ -326,3 +326,13 @@ body.menu-open .hdr{top:0}
 .gallery .film.vert video{aspect-ratio:auto}
 .marquee .logo-item.wide img{max-width:160px;height:clamp(17px,1.6vw,23px)}
 .stat .n .cnt{font-variant-numeric:tabular-nums}
+/* project fun fact */
+.funfact{margin:clamp(48px,7vw,96px) var(--pad) 0;padding:clamp(28px,4vw,48px);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.funfact h3{font-size:clamp(28px,3.2vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:10px 0 16px}
+.funfact p{color:#cfccc6;max-width:44ch}
+.ff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ff-grid figure{margin:0}
+.ff-grid img,.ff-grid video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:#000}
+.ff-grid figure:last-child img,.ff-grid figure:last-child video{outline:2px solid var(--acc);outline-offset:-2px}
+.ff-grid figcaption{margin-top:8px;font-size:11px;color:var(--mute)}
+@media (max-width:900px){.funfact{grid-template-columns:1fr}}
