@@ -183,7 +183,11 @@ def behance_archive():
 NAV = [('Home', 'index.html'), ('Work', 'work.html'), ('About', 'about.html'), ('Reel', 'index.html#reel'), ('Fun', 'fun.html'), ('Contact', '#contact')]
 
 def head(title, desc, root, active, loader=False, og=None):
-    navs = ''.join(f'<a href="{root}{h}"{" class=on" if n == active else ""}><sup>{i+1:02d}</sup>{n}</a>' for i, (n, h) in enumerate(NAV))
+    MOBILE_LABELS = {'About': 'Who Am I?'}  # labels used only in the mobile (hamburger) menu
+    def lbl(n):
+        m = MOBILE_LABELS.get(n)
+        return f'<span class="lbl-d">{n}</span><span class="lbl-m">{m}</span>' if m else n
+    navs = ''.join(f'<a href="{root}{h}"{" class=on" if n == active else ""}><sup>{i+1:02d}</sup>{lbl(n)}</a>' for i, (n, h) in enumerate(NAV))
     og = og or root + 'assets/img/og.jpg'
     ld = '''<div class="loader" aria-hidden="true"><div class="row mono"><span>Loading assets</span><span>Azrin Hilmi / Portfolio</span></div><div class="count">000</div><div class="bar"><i></i></div><div class="row mono mute"><span>Kuala Lumpur, MY</span><span>Motion · 3D · VFX</span></div></div>''' if loader else ''
     return f'''<!doctype html>

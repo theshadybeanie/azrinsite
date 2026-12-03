@@ -314,3 +314,6 @@ body.menu-open .hdr{top:0}
 .archive.collapsed>a:nth-child(n+11){display:none}
 /* music as a side thing */
 .chan-side{opacity:.92}
+/* mobile-only nav labels */
+.nav .lbl-m{display:none}
+@media (max-width:900px){.nav .lbl-d{display:none}.nav .lbl-m{display:inline}}
