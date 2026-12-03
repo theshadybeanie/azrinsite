@@ -228,7 +228,7 @@ def behance_archive():
         rows.append(dict(img=f'assets/behance/b{i+1:02d}.jpg', title=t, url='https://www.behance.net/gallery/' + g))
     return rows
 
-NAV = [('Home', 'index.html'), ('Work', 'work.html'), ('About', 'about.html'), ('Reel', 'index.html#reel'), ('Fun', 'fun.html'), ('Contact', '#contact')]
+NAV = [('Home', 'index.html'), ('Work', 'work.html'), ('About', 'about.html'), ('Reel', 'index.html#reel'), ('Side Quests', 'fun.html'), ('Contact', '#contact')]
 
 def head(title, desc, root, active, loader=False, og=None):
     MOBILE_LABELS = {'About': 'Who Am I?'}  # labels used only in the mobile (hamburger) menu
@@ -354,7 +354,7 @@ def build_index():
 </div></section>
 
 <section class="sec" style="padding-top:0">
-<div class="sec-head rv"><h2>Off the clock</h2><a class="btn" href="fun.html">Fun stuff <span class="arrow">↗</span></a></div>
+<div class="sec-head rv"><h2>Off the clock</h2><a class="btn" href="fun.html">Side Quests <span class="arrow">↗</span></a></div>
 <div class="grid">
 <a class="card w4 rv" href="fun.html#piano"><div class="media"><img loading="lazy" src="assets/yt/Vlsdi9NtZTo.jpg" alt="Piano channel"></div><div class="meta"><h3><span class="no">♪</span>Piano</h3><span class="tag mono mute">@azrin · 4.3K subs</span></div></a>
 <a class="card w4 rv" href="fun.html#gaming"><div class="media"><img loading="lazy" src="assets/yt/KQ0yLSCLMiA.jpg" alt="Gaming channel"></div><div class="meta"><h3><span class="no">◎</span>Gaming</h3><span class="tag mono mute">@theshadybeanie</span></div></a>
@@ -487,9 +487,9 @@ def ig_html(user):
     return f'<div class="ig-grid">{items}</div>'
 
 def build_fun():
-    s = head('Fun stuff | Azrin Hilmi', 'Piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Fun')
+    s = head('Side Quests | Azrin Hilmi', 'Piano covers, gaming clips and Instagram from Azrin Hilmi.', '', 'Side Quests')
     s += f'''
-<section class="phero"><h1>Fun<br>stuff<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. Here’s where that ends up.</p></section>
+<section class="phero"><h1>Side<br>Quests<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. Here’s where that ends up.</p></section>
 <section class="wrap">
 <div class="chan" id="piano">
 <div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
