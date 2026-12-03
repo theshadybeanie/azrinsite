@@ -203,8 +203,7 @@ def head(title, desc, root, active, loader=False, og=None):
 def contact_block():
     mail = f'<a class="btn solid" href="mailto:{EMAIL}"><span class="dot"></span>{E(EMAIL)}</a>' if EMAIL else ''
     return f'''<section class="sec cta" id="contact">
-<div class="rv"><span class="badge mono"><i></i>Available for select projects</span>
-<h2>Let’s make<br>something <em>move.</em></h2>
+<div class="rv"><h2>Let’s make<br>something <em>move.</em></h2>
 <div class="row">{mail}<a class="btn{'' if EMAIL else ' solid'}" href="{BEH}" target="_blank" rel="noopener">Hire me on Behance <span class="arrow">↗</span></a>
 <a class="btn" href="https://ig.me/m/theshadybeanie" target="_blank" rel="noopener">DM on Instagram <span class="arrow">↗</span></a>
 <a class="btn" href="{ART}" target="_blank" rel="noopener">ArtStation <span class="arrow">↗</span></a></div></div>

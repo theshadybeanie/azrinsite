@@ -46,10 +46,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .nav a:hover::after,.nav a.on::after{right:0}
 .menu-btn{display:none;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:900px){
-  .nav{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;padding:var(--pad);gap:6px;transform:translateY(-100%);transition:transform .6s var(--ease);mix-blend-mode:normal}
+  .nav{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;background:var(--bg);flex-direction:column;justify-content:center;padding:var(--pad);gap:6px;transform:translateY(-100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s linear .6s;mix-blend-mode:normal}
   .nav a{font-family:var(--sans);font-size:clamp(34px,9vw,56px);text-transform:none;letter-spacing:-.03em;font-weight:500}
   .nav a sup{font-family:var(--mono);font-size:12px;vertical-align:top}
-  body.menu-open .nav{transform:none}
+  body.menu-open .nav{transform:none;visibility:visible;transition:transform .6s var(--ease),visibility 0s}
+  body.menu-open{overflow:hidden}
   body.menu-open .hdr{mix-blend-mode:normal}
   .menu-btn{display:block;z-index:2}
   .logo span{display:none}
@@ -159,7 +160,7 @@ a:hover .arrow{transform:translate(3px,-3px)}
 .badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:8px 14px}
 .badge i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
-.cta h2{font-size:clamp(52px,11vw,200px);font-weight:500;letter-spacing:-.06em;line-height:.88;margin:28px 0 36px}
+.cta h2{font-size:clamp(52px,11vw,200px);font-weight:500;letter-spacing:-.06em;line-height:.88;margin:0 0 36px}
 .cta h2 em{font-style:italic;font-weight:400;color:var(--acc)}
 .cta .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
@@ -273,12 +274,15 @@ a:hover .arrow{transform:translate(3px,-3px)}
 .marquee .logo-item:hover img{filter:none;opacity:1}
 .marquee .logo-item.inv img{filter:grayscale(1) invert(1) brightness(1.3);opacity:.6}
 /* hide header on scroll down, reveal on scroll up */
-.hdr{transition:transform .45s var(--ease)}
-.hdr.hide{transform:translateY(-110%)}
-body.menu-open .hdr{transform:none}
+.hdr{transition:top .45s var(--ease)}
+.hdr.hide{top:-120px}
+body.menu-open .hdr{top:0}
 /* avengers */
 .avg-lede{font-size:clamp(18px,1.5vw,21px);color:#d6d3cd;max-width:56ch;margin:-12px 0 36px}
 .avg-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
 .avg-grid figcaption{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding-top:14px;font-size:clamp(16px,1.3vw,19px);letter-spacing:-.01em}
 .avg-grid .play{width:clamp(70px,7vw,100px)}
 @media (max-width:800px){.avg-grid{grid-template-columns:1fr}}
+/* solid header once scrolled */
+.hdr{transition:top .45s var(--ease),background-color .3s,padding .3s}
+.hdr.solid{background:rgba(20,20,20,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);mix-blend-mode:normal;border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:14px}

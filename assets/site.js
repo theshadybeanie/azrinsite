@@ -25,6 +25,7 @@
     let lastY=window.scrollY, ticking=false;
     const onScroll=()=>{
       const y=window.scrollY, dy=y-lastY;
+      hdr.classList.toggle('solid', y>=80);
       if(document.body.classList.contains('menu-open')||y<80) hdr.classList.remove('hide');
       else if(dy>6) hdr.classList.add('hide');
       else if(dy<-6) hdr.classList.remove('hide');
