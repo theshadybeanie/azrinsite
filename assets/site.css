@@ -352,3 +352,5 @@ body.menu-open .hdr{top:0}
 /* skill / platform bubbles: hover */
 .tags span{transition:color .25s,border-color .25s,background-color .25s,transform .25s var(--ease);cursor:default}
 .tags span:hover{color:var(--acc);border-color:var(--acc);background:rgba(255,77,31,.08);transform:translateY(-2px)}
+/* footer easter egg: always underlined */
+.ftr a.egg,.ftr a.egg:hover{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:4px}
