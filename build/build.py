@@ -507,7 +507,7 @@ def build_fun():
 <section class="phero"><h1>Side<br>Quests<sup>(extra)</sup></h1><p>When the render queue is running, I’m at the piano or in a game. Here’s where that ends up.</p></section>
 <section class="wrap">
 <div class="chan" id="piano">
-<div class="rv"><p class="mono mute">01 / Piano</p><h3>Azrin Hilmi<br><span class="handle">@azrin</span></h3>
+<div class="rv"><p class="mono mute">01 / Piano</p><h3>I like pressing<br>keys <span class="handle">@azrin</span></h3>
 <p>Cinematic piano. Marvel themes, Laufey, X-Men and whatever’s stuck in my head at 3 a.m.</p>
 <div class="stats2 mono mute"><div><b>4.35K</b>Subscribers</div></div>
 <a class="btn solid" href="{YT1}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
@@ -515,7 +515,7 @@ def build_fun():
 <div class="vids rv">{vids_html(YT_PIANO)}</div>
 </div>
 <div class="chan" id="gaming">
-<div class="rv"><p class="mono mute">02 / Gaming</p><h3>The Shady<br>Beanie <span class="handle">@theshadybeanie</span></h3>
+<div class="rv"><p class="mono mute">02 / Gaming</p><h3>I like games<br><span class="handle">@theshadybeanie</span></h3>
 <p>GTA chaos, Resident Evil first-timers and short clips of things going wrong.</p>
 <a class="btn solid" href="{YT2}?sub_confirmation=1" target="_blank" rel="noopener"><span class="dot"></span>Subscribe</a></div>
 <div class="player rv"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUAc9lAX4KEHYfmTqNOiOThw&rel=0" title="Latest gaming uploads" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
