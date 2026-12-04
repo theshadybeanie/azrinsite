@@ -393,3 +393,8 @@ body.menu-open .hdr{top:0}
 .trophy::after{left:-35%;width:30%;transform:none}
 .trophy.rv.in::after{animation:trShine3 1.1s .6s ease-out 1 both}
 @keyframes trShine3{from{left:-35%}to{left:135%}}
+/* company links (UNIT9, Customlytics) */
+a.co-link{color:var(--acc);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .25s}
+a.co-link span{display:inline-block;font-size:.8em;margin-left:2px;transition:transform .25s var(--ease)}
+a.co-link:hover{text-decoration-color:currentColor}
+a.co-link:hover span{transform:translate(2px,-2px)}

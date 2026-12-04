@@ -228,6 +228,13 @@ def behance_archive():
         rows.append(dict(img=f'assets/behance/b{i+1:02d}.jpg', title=t, url='https://www.behance.net/gallery/' + g))
     return rows
 
+# Company names that link out to the company's own site (opens in a new tab)
+CO_LINKS = {'UNIT9': 'https://www.unit9.com/', 'Customlytics': 'https://customlytics.com/'}
+def colink(s):
+    for name, url in CO_LINKS.items():
+        s = s.replace(name, f'<a class="co-link" href="{url}" target="_blank" rel="noopener">{name}<span aria-hidden="true">↗</span></a>', 1)
+    return s
+
 NAV = [('Home', 'index.html'), ('Work', 'work.html'), ('About', 'about.html'), ('Reel', 'index.html#reel'), ('Side Quests', 'fun.html'), ('Contact', '#contact')]
 
 def head(title, desc, root, active, loader=False, og=None):
@@ -315,7 +322,7 @@ def build_index():
           ('2019 to 2021', 'Freelance VFX artist', 'Malaysian brands & clients'),
           ('2021 to 2024', 'Motion designer / video editor', 'UNIT9, global production company'),
           ('Now', 'Motion designer', 'Customlytics, app marketing agency, Berlin')]
-    tlh = ''.join(f'<li><span class="mono acc">{a}</span><h4>{b}</h4><span class="mono mute">{c}</span></li>' for a, b, c in tl)
+    tlh = ''.join(f'<li><span class="mono acc">{a}</span><h4>{b}</h4><span class="mono mute">{colink(c)}</span></li>' for a, b, c in tl)
     s = head('Azrin Hilmi | Motion Designer, 3D & VFX Artist, Sound Designer', 'Portfolio of Azrin Hilmi, a motion designer, 3D/VFX artist, music producer and sound designer in Kuala Lumpur creating campaign visuals for LEGO, Nike, Ubisoft, Twitch, Universal and more.', '', 'Home', loader=True)
     s += f'''
 <section class="hero">
@@ -453,7 +460,7 @@ def build_about():
              'Into sound and music. Mostly found on YouTube, playing piano.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
              'Still not an engineer.']
-    fl = ''.join(f'<li><span class="mono acc">{i+1:02d}</span><span>{E(f)}</span></li>' for i, f in enumerate(facts))
+    fl = ''.join(f'<li><span class="mono acc">{i+1:02d}</span><span>{colink(E(f))}</span></li>' for i, f in enumerate(facts))
     s = head('About | Azrin Hilmi', 'About Azrin Hilmi, motion designer, 3D and VFX artist, music producer and sound designer from Kuala Lumpur.', '', 'About')
     s += f'''
 <section class="phero"><h1>Who’s<br>this guy?</h1></section>
@@ -462,8 +469,8 @@ def build_about():
 <div class="about-copy">
 <p class="lead rv">Hi, I’m Azrin, a motion designer and 3D/VFX artist from Kuala Lumpur who studied to drill for oil and ended up <em>making pixels move</em> instead.</p>
 <p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that put me on a video call with Chris Evans, Sebastian Stan and Anthony Mackie didn’t hurt either. It reminded me that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
-<p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at UNIT9, an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
-<p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
+<p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at {colink('UNIT9')}, an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
+<p class="rv">Today I’m a motion designer at {colink('Customlytics')}, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
 <p class="rv">I’m also a big sound and music nerd. Sound design is half of what makes motion feel right to me, and when I’m not working I’m usually at the piano. Most of that ends up on my <a class="acc" href="{YT1}" target="_blank" rel="noopener">YouTube</a>.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
 <p class="rv">Off the clock you’ll find me at the piano, in Vice City, or travelling with a controller clipped to my phone.</p>
