@@ -448,7 +448,7 @@ def build_about():
     facts = ['Bachelor’s in Petroleum Engineering, 2019. Didn’t become an engineer.',
              'Met the cast of The Avengers after winning a random contest (receipts below ↓).',
              'Two years freelancing as a VFX artist for Malaysian brands.',
-             'Three years as a motion designer & editor at an award-winning global production company.',
+             'Three years as a motion designer & editor at UNIT9, an award-winning global production company.',
              'Now a motion designer at Customlytics, working with German brands like Telekom and Deutsche Bahn.',
              'Into sound and music. Mostly found on YouTube, playing piano.',
              'Plays piano for 4.3K people on YouTube and GTA for slightly fewer.',
@@ -462,7 +462,7 @@ def build_about():
 <div class="about-copy">
 <p class="lead rv">Hi, I’m Azrin, a motion designer and 3D/VFX artist from Kuala Lumpur who studied to drill for oil and ended up <em>making pixels move</em> instead.</p>
 <p class="rv">I graduated in Petroleum Engineering in 2019, then took a hard left into visual effects. A random contest win that put me on a video call with Chris Evans, Sebastian Stan and Anthony Mackie didn’t hurt either. It reminded me that the stuff I loved watching was made by people, and I wanted to be one of them.</p>
-<p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
+<p class="rv">I spent two years freelancing as a VFX artist for Malaysian brands, then three years as a motion designer and editor at UNIT9, an award-winning global production company. There I worked alongside strategists, product designers, engineers, game experts, art directors and film directors on work for LEGO, Nike, Ubisoft, Twitch, Universal, Warner Bros., IBM and more: AR experiences, fake out-of-home films, interactive game worlds and a lot of pitch visuals that had to sell an idea in seconds.</p>
 <p class="rv">Today I’m a motion designer at Customlytics, a Berlin app-marketing agency, animating campaigns and app-store creative for brands like Deutsche Telekom and Deutsche Bahn. On the side I’m pushing into AI filmmaking. My Dakar 2027 concept film was generated entirely with Seedance, then directed and cut like any other spot.</p>
 <p class="rv">I’m also a big sound and music nerd. Sound design is half of what makes motion feel right to me, and when I’m not working I’m usually at the piano. Most of that ends up on my <a class="acc" href="{YT1}" target="_blank" rel="noopener">YouTube</a>.</p>
 <p class="rv">I care about the boring-sounding parts that make motion feel right: timing, weight, and an edit that breathes. I build in Blender and Unreal, finish in After Effects and Resolve, and I’m happiest when a project mixes all of it.</p>
